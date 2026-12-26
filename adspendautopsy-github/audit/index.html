@@ -55,7 +55,6 @@
   "featureList": [
     "Wasted spend detection",
     "Broad-match exposure analysis",
-    "Own-brand spend check",
     "Bid strategy check",
     "Budget-capped campaign detection",
     "Low conversion volume warning",
@@ -85,7 +84,7 @@
     {
       "@type": "Question",
       "name": "What does Ad Spend Autopsy check?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Wasted spend on zero-conversion terms, broad-match exposure, spend on your own business name, Maximize-clicks bid strategies, budget-capped campaigns, low conversion volume, and bloated ad groups." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Wasted spend on zero-conversion terms, broad-match exposure, Maximize-clicks bid strategies, budget-capped campaigns, low conversion volume, and bloated ad groups." }
     },
     {
       "@type": "Question",
@@ -177,9 +176,6 @@ h1{font-weight:800;font-size:34px;line-height:1.1;margin:0 0 14px;letter-spacing
 .subtle-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;align-items:center}
 .ccy-pick{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
 .ccy-pick select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;cursor:pointer}
-.brand-pick{display:block;margin:20px auto 0;max-width:340px;color:var(--ink-2);font-size:13.5px}
-.brand-pick input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;text-align:center}
-.brand-pick input:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
 .read{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:14px;padding:18px 22px;margin:2px 0 6px;box-shadow:var(--shadow-sm)}
 .read-h{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink);margin:0 0 8px}
 .read p.rd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
@@ -402,8 +398,6 @@ details .tblwrap th,details .tblwrap td{padding:10px 12px}
       <span class="slot" id="slot-struct"><span class="tick"></span> Campaign bulksheet</span>
       <span class="slot" id="slot-chg"><span class="tick"></span> Change history</span>
     </div>
-    <label class="brand-pick">Your business name (optional) &mdash; checks if you pay for your own name
-      <input type="text" id="brand" maxlength="60" autocomplete="off" placeholder="e.g. Sam's Shoes"></label>
     <p class="hint">Works best with a <b>Search Terms</b> or <b>Keyword</b> report (include Cost &amp; Conversions), a <b>campaign bulksheet</b> with Match type or Bid strategy, or a <b>change-history export</b>. Exact steps are in "How to export" below.</p>
     <div class="subtle-actions">
       <button class="link" id="sboth" type="button">See a stitched example</button>
@@ -426,7 +420,6 @@ details .tblwrap th,details .tblwrap td{padding:10px 12px}
       <tbody>
         <tr><td>Wasted spend</td><td>Cost, Conversions</td><td>Critical ≥30% of spend; Warning ≥15%</td><td>Sum cost of rows with Cost&gt;0 and Conversions=0; share = that ÷ total cost</td></tr>
         <tr><td>Broad-match exposure</td><td>Match type (and/or + Cost, Conversions)</td><td>Structure: Critical ≥50%, Warning ≥25% of keywords broad. Performance: broad CPA &gt; 1.3× phrase/exact</td><td>Count keywords by match type; CPA = cost ÷ conversions per group; the two files merge into one finding</td></tr>
-        <tr><td>Your own name</td><td>Search term or Keyword, Cost, Conversions, plus the business name you type in</td><td>Warning when ≥10% of spend is on your name</td><td>Sum rows containing your name (ignoring apostrophes, spaces and accents); compare cost per conversion without them</td></tr>
         <tr><td>Maximize-clicks strategy</td><td>Bid strategy</td><td>Any campaign set to maximize clicks</td><td>Match the strategy text; annotate each with real spend + conversions when a performance file is loaded</td></tr>
         <tr><td>Budget-capped campaigns</td><td>Search lost IS (budget)</td><td>Losing ≥10% impression share to budget</td><td>Dedupe to campaigns, take the max lost %; show daily budget when a bulksheet is loaded</td></tr>
         <tr><td>Low conversion volume</td><td>Conversions</td><td>Fewer than 30 total in the file</td><td>Sum of conversions; below the learning-phase floor</td></tr>
@@ -512,13 +505,12 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
 <script>
 (function(){
   "use strict";
-  function parseCSV(text,delim){
-    delim=delim||",";
+  function parseCSV(text){
     var rows=[],row=[],field="",inQ=false,i=0,c;
     while(i<text.length){ c=text[i];
       if(inQ){ if(c==='"'){ if(text[i+1]==='"'){field+='"';i+=2;continue;} inQ=false;i++;continue; } field+=c;i++;continue; }
       if(c==='"'){inQ=true;i++;continue;}
-      if(c===delim){row.push(field);field="";i++;continue;}
+      if(c===','){row.push(field);field="";i++;continue;}
       if(c==='\r'){i++;continue;}
       if(c==='\n'){row.push(field);rows.push(row);row=[];field="";i++;continue;}
       field+=c;i++; }
@@ -532,25 +524,14 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
   function num(v){ if(v==null)return 0; var s=(""+v).replace(/[^0-9.\-]/g,""); if(s===""||s==="-")return 0; var f=parseFloat(s); return isNaN(f)?0:f; }
   function esc(s){return (""+s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
-  function findKey(h,cands,not){
-    var n=h.map(function(x){return x.toLowerCase().replace(/\s+/g," ").trim();}),i,j;
-    // An exact name always beats a longer header that merely starts the same way.
-    for(j=0;j<cands.length;j++){ i=n.indexOf(cands[j]); if(i>-1)return h[i]; }
-    for(i=0;i<h.length;i++){ if(not&&not.test(n[i]))continue;
-      for(j=0;j<cands.length;j++){ if(n[i].indexOf(cands[j])===0) return h[i]; } }
-    return null; }
-  // Google Ads exports can open with a title and date range, so pick the row with the most column names.
-  function detectHeaderRow(rows){ var tk=["campaign","ad group","search term","search keyword","keyword","clicks","cost","spend","impr","conversions","conv.","match type","bid strategy","budget","date","time","user","change"],best=0,bestN=0;
-    for(var i=0;i<Math.min(rows.length,15);i++){
-      var n=rows[i].filter(function(x){ x=(""+x).toLowerCase().trim(); return tk.some(function(t){return x.indexOf(t)===0;}); }).length;
-      if(n>bestN){bestN=n;best=i;} }
-    return best; }
-  function decodeFile(buf){ var b=new Uint8Array(buf), enc=b[0]===255&&b[1]===254?"utf-16le":(b[0]===254&&b[1]===255?"utf-16be":"utf-8");
-    return new TextDecoder(enc).decode(buf); }
+  function findKey(h,cands){ for(var i=0;i<h.length;i++){ var s=h[i].toLowerCase().replace(/\s+/g," ").trim();
+    for(var j=0;j<cands.length;j++){ if(s===cands[j]||s.indexOf(cands[j])===0) return h[i]; } } return null; }
+  function detectHeaderRow(rows){ var tk=["campaign","search term","keyword","clicks","cost","impr","match type","bid strategy"];
+    for(var i=0;i<Math.min(rows.length,10);i++){ var j=rows[i].join(" ").toLowerCase();
+      for(var t=0;t<tk.length;t++){ if(j.indexOf(tk[t])>-1) return i; } } return 0; }
 
   function analyzeFile(text){
-    var top=text.slice(0,4000), delim=top.split("\t").length>top.split(",").length?"\t":",";
-    var r0=parseCSV(text.trim(),delim).filter(function(r){return r.length&&!(r.length===1&&r[0]==="");});
+    var r0=parseCSV(text.trim()).filter(function(r){return r.length&&!(r.length===1&&r[0]==="");});
     if(!r0||r0.length<2) throw new Error("That file didn't have enough rows to read.");
     var hi=detectHeaderRow(r0), headers=r0[hi].map(function(x){return (""+x).trim();}), idx={};
     headers.forEach(function(h,i){idx[h]=i;});
@@ -559,7 +540,7 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
     var K={campaign:findKey(headers,["campaign"]),adgroup:findKey(headers,["ad group"]),
       keyword:findKey(headers,["search keyword","keyword"]),term:findKey(headers,["search term","search terms"]),
       match:findKey(headers,["match type","keyword match type","criterion type"]),
-      cost:findKey(headers,["cost","spend"],/\/|per /),clicks:findKey(headers,["clicks"]),conv:findKey(headers,["conversions","conv."],/rate|value|\//),
+      cost:findKey(headers,["cost","spend"]),clicks:findKey(headers,["clicks"]),conv:findKey(headers,["conversions","conv."]),
       value:findKey(headers,["conv. value","conversions value","all conv. value","total conv. value","conv value","conversion value"]),
       convaction:findKey(headers,["conversion action","conversion name","conversion action name"]),
       tcpa:findKey(headers,["target cpa","campaign target cpa","tcpa"]),
@@ -604,18 +585,18 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
       hasLost:!!K.lostbudget,capped:items.filter(function(x){return x.lost!=null&&x.lost>=10;}),campPerf:campPerf};
   }
   function structure(K,rows,cell){
-    var campaigns={},budgets={},strategies={},groups={},kws=[],kwTotal=0,broad=0,phrase=0,exact=0,tcpa=null,troas=null,stratTxt="";
+    var campaigns={},budgets={},strategies={},groups={},kwTotal=0,broad=0,phrase=0,exact=0,tcpa=null,troas=null,stratTxt="";
     rows.forEach(function(r){ var camp=K.campaign?(""+cell(r,K.campaign)).trim():""; if(camp)campaigns[camp]=true;
       if(K.budget){var b=num(cell(r,K.budget)); if(b>0&&camp&&budgets[camp]==null)budgets[camp]=b;}
       if(K.tcpa){var tc=num(cell(r,K.tcpa)); if(tc>0&&tcpa==null)tcpa=tc;}
       if(K.troas){var tr=num(cell(r,K.troas)); if(tr>0&&troas==null)troas=tr;}
       if(K.bidstrategy){var s=(""+cell(r,K.bidstrategy)).trim(); if(s){stratTxt+=" "+s.toLowerCase(); if(camp&&!strategies[camp])strategies[camp]=s;}}
       var kw=K.keyword?(""+cell(r,K.keyword)).trim():"", mt=K.match?(""+cell(r,K.match)).trim():"";
-      if(kw&&mt){ if(!/negative/i.test(mt))kws.push(kw); kwTotal++; if(/broad/i.test(mt))broad++;else if(/phrase/i.test(mt))phrase++;else if(/exact/i.test(mt))exact++;
+      if(kw&&mt){ kwTotal++; if(/broad/i.test(mt))broad++;else if(/phrase/i.test(mt))phrase++;else if(/exact/i.test(mt))exact++;
         if(K.adgroup){var ag=camp+" ▸ "+(""+cell(r,K.adgroup)).trim(); groups[ag]=(groups[ag]||0)+1;} } });
     return {campaigns:Object.keys(campaigns),budgets:budgets,strategies:strategies,kwTotal:kwTotal,broad:broad,phrase:phrase,exact:exact,
       broadPct:kwTotal>0?broad/kwTotal*100:0,maxclicks:Object.keys(strategies).filter(function(c){return /max.*click/i.test(strategies[c]);}),
-      groups:groups,kws:kws,bloated:Object.keys(groups).filter(function(g){return groups[g]>20;}).sort(function(a,b){return groups[b]-groups[a];}),
+      groups:groups,bloated:Object.keys(groups).filter(function(g){return groups[g]>20;}).sort(function(a,b){return groups[b]-groups[a];}),
       tcpa:tcpa,troas:troas,hasTargetCPA:(tcpa!=null||/target cpa/.test(stratTxt)),hasTargetROAS:(troas!=null||/target roas/.test(stratTxt)),
       hasBudget:!!K.budget,hasStrategy:!!K.bidstrategy,hasMatch:!!K.match};
   }
@@ -691,7 +672,6 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
           fix:PERF.label==="search term"?"<b>Add the junk as negative keywords.</b> If new junk appears daily, it's a match-type problem — tighten to phrase/exact.":"<b>Pause or rework the "+PERF.label+"s spending with no return</b> and read your Search Terms report to see what they match."});
       } else { F.push({sev:"ok",sevl:"Clean",t:"No obvious zero-conversion spend",p:"Every "+PERF.label+" with spend recorded at least one conversion.",fix:"Confirm those are <b>real actions</b> (sale/booking/qualified call), not directions clicks or short calls."}); } }
     var bf=broadFinding(); if(bf)F.push(bf);
-    var nf=brandFinding(); if(nf)F.push(nf);
     if(STRUCT&&STRUCT.hasStrategy&&STRUCT.maxclicks.length){
       var ann=STRUCT.maxclicks.map(function(c){ if(PERF&&PERF.campPerf[c]){var cp=PERF.campPerf[c]; return esc(c)+" ("+money(cp.cost)+", "+fmtN.format(Math.round(cp.conv))+" conv)";} return esc(c);});
       var mcCost=PERF?STRUCT.maxclicks.reduce(function(s,c){return s+(PERF.campPerf[c]?PERF.campPerf[c].cost:0);},0):0;
@@ -728,38 +708,6 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
     }
     var order={crit:0,warn:1,ok:2};
     return F.filter(Boolean).sort(function(x,y){return order[x.sev]-order[y.sev];});
-  }
-
-  var BRAND="";
-  function wordsOf(s){ s=(""+s).toLowerCase(); if(s.normalize)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-    return s.replace(/['\u2018\u2019`]/g,"").split(/[^a-z0-9\u00c0-\uffff]+/).filter(Boolean); }
-  // True when consecutive words spell the name, so "Sam's Shoes" matches "sams shoes" and "samsshoes" but not "sam".
-  function hasBrand(text,brand){ var w=wordsOf(text);
-    for(var i=0;i<w.length;i++){ var j=""; for(var k=i;k<w.length&&j.length<brand.length;k++){ j+=w[k]; if(j===brand)return true; } }
-    return false; }
-  function brandFinding(){
-    var b=wordsOf(BRAND).join(""); if(!b)return null;
-    var name="\u201c"+esc(BRAND)+"\u201d";
-    var fix="<b>Search your own name and see who shows up.</b> If no competitor is advertising on it, test pausing these ads for two weeks and watch total sales, not just ad sales. If competitors are there, keep it in its own small-budget campaign.";
-    if(PERF&&/^(search term|keyword)$/.test(PERF.label)){
-      var hit=PERF.items.filter(function(x){return hasBrand(x.name,b);});
-      var cost=hit.reduce(function(s,x){return s+x.cost;},0), conv=hit.reduce(function(s,x){return s+x.conv;},0);
-      if(!(cost>0))return {sev:"ok",sevl:"Clean",t:"No spend on your own name",p:"No "+PERF.label+" with spend in this file contains "+name+".",fix:"Nothing to do here. Check the spelling if you expected to see it."};
-      var share=PERF.totalCost>0?cost/PERF.totalCost*100:0, sev=share>=10?"warn":"ok";
-      var restConv=PERF.totalConv-conv, rest=restConv>0?(PERF.totalCost-cost)/restConv:null;
-      return {sev:sev,sevl:sev==="warn"?"Warning":"Note",impact:cost,
-        t:pct(share)+" of spend went to "+PERF.label+"s with your own name",
-        p:money(cost)+" and "+fmtN.format(Math.round(conv*10)/10)+" conversions came from "+PERF.label+"s containing "+name+". Many of these people were already looking for you."+
-          (conv>0?" Leave them out and cost per conversion is "+(rest==null?"unknown, because nothing else converted":money(rest)+", not "+money(PERF.cpa))+".":""),
-        fix:fix};
-    }
-    if(STRUCT&&STRUCT.kws.length){
-      var kh=STRUCT.kws.filter(function(k){return hasBrand(k,b);});
-      if(!kh.length)return {sev:"ok",sevl:"Clean",t:"No keywords on your own name",p:"No keyword in this file contains "+name+".",fix:"Load a Search Terms report too. Broad match can still show your ads on your own name."};
-      return {sev:"ok",sevl:"Note",t:"You're bidding on your own name",
-        p:fmtN.format(kh.length)+" keyword"+(kh.length>1?"s":"")+" contain "+name+". Load a Search Terms report to see what that costs.",fix:fix};
-    }
-    return {sev:"ok",sevl:"Note",t:"Couldn't check your own name",p:"This file has no search terms or keywords to compare with "+name+".",fix:"Load a <b>Search Terms</b> report to run this check."};
   }
 
   function broadFinding(){
@@ -920,7 +868,7 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
   }
 
   function ingest(text){ var r=analyzeFile(text); if(r.perf)PERF=r.perf; if(r.struct)STRUCT=r.struct; if(r.chg)CHG=r.chg;
-    document.getElementById("err").classList.add("hidden"); render(); activeTab("findings"); }
+    document.getElementById("err").classList.add("hidden"); render(); }
   function run(text){ try{ ingest(text); }catch(e){ var el=document.getElementById("err");
     el.textContent=e.message||"Couldn't read that file."; el.classList.remove("hidden");
     el.scrollIntoView({behavior:"smooth",block:"center"}); } }
@@ -928,19 +876,13 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
   Array.prototype.forEach.call(document.querySelectorAll("#results .tab"),function(b){ b.addEventListener("click",function(){activeTab(b.getAttribute("data-tab"));}); });
   var fileInput=document.getElementById("file");
   document.getElementById("pick").addEventListener("click",function(){fileInput.click();});
-  var DEMO=false;
-  function clearAll(){ PERF=null;STRUCT=null;CHG=null;DEMO=false; document.getElementById("err").classList.add("hidden"); render(); }
-  function loadDemo(){ clearAll(); run(SAMPLE_PERF); run(SAMPLE_STRUCT); run(SAMPLE_CHG); DEMO=true; }
-  function readFiles(list){ if(!list.length)return; if(DEMO)clearAll(); // never mix the example with real data
-    Array.prototype.forEach.call(list,function(f){ var rd=new FileReader(); rd.onload=function(){run(decodeFile(rd.result));}; rd.readAsArrayBuffer(f); }); }
-  fileInput.addEventListener("change",function(){readFiles(fileInput.files); fileInput.value="";});
-  var brandInput=document.getElementById("brand"); BRAND=brandInput.value.trim();
-  brandInput.addEventListener("input",function(){ BRAND=brandInput.value.trim(); render(); });
+  function readFiles(list){ Array.prototype.forEach.call(list,function(f){ var rd=new FileReader(); rd.onload=function(){run(rd.result);}; rd.readAsText(f); }); }
+  fileInput.addEventListener("change",function(e){readFiles(e.target.files);});
   var drop=document.getElementById("drop");
   ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor="var(--teal)";});});
   ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor="";});});
   drop.addEventListener("drop",function(e){readFiles(e.dataTransfer.files);});
-  document.getElementById("sreset").addEventListener("click",function(){clearAll();activeTab("findings");window.scrollTo({top:0,behavior:"smooth"});});
+  document.getElementById("sreset").addEventListener("click",function(){PERF=null;STRUCT=null;CHG=null;document.getElementById("err").classList.add("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
 
   var SAMPLE_PERF=[
     "Campaign,Search term,Match type,Clicks,Impr.,Cost,Conversions,Search lost IS (budget)",
@@ -989,12 +931,12 @@ https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale
     "2026-10-22,alex@co,Search - Plumbing,Bidding,Target CPA 28 to 22",
     "2026-10-28,alex@co,Search - Drains,Budget,Daily budget 25 to 35"
   ].join("\n");
-  document.getElementById("sboth").addEventListener("click",function(){loadDemo();window.scrollTo({top:document.getElementById("summary").offsetTop-70,behavior:"smooth"});});
+  document.getElementById("sboth").addEventListener("click",function(){PERF=null;STRUCT=null;CHG=null;run(SAMPLE_PERF);run(SAMPLE_STRUCT);run(SAMPLE_CHG);window.scrollTo({top:document.getElementById("summary").offsetTop-70,behavior:"smooth"});});
 
   var ccySel=document.getElementById("ccy");
   if(ccySel){ ccySel.value=CCY; ccySel.addEventListener("change",function(){ CCY=ccySel.value; try{localStorage.setItem("asa_ccy",CCY);}catch(e){} render(); }); }
 
-  loadDemo();
+  run(SAMPLE_PERF); run(SAMPLE_STRUCT); run(SAMPLE_CHG);
 
   /* ---------- UTM & conversion-tracking validator ---------- */
   var MEDIUMS=["cpc","paid_social","display","video","email","affiliate","organic_social","referral"];

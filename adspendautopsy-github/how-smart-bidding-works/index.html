@@ -29,14 +29,14 @@
 <meta property="og:title" content="How Does Google Smart Bidding Actually Work? (And When It Won't)">
 <meta property="og:description" content="Smart Bidding works brilliantly — once your account feeds it enough conversions. Here's how it works under the hood, and how to know if yours is ready.">
 <meta property="og:url" content="https://www.adspendautopsy.com/how-smart-bidding-works">
-<meta property="og:image" content="https://www.adspendautopsy.com/images/smart-bidding-hero.png">
+<meta property="og:image" content="https://www.adspendautopsy.com/smart-bidding-hero.png">
 <meta property="og:image:alt" content="Google Smart Bidding explained — how automated bidding works and when it needs enough data.">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How Does Google Smart Bidding Actually Work? (And When It Won't)">
 <meta name="twitter:description" content="How Smart Bidding works under the hood, why small accounts stall in the learning phase, and how to tell if yours is ready.">
-<meta name="twitter:image" content="https://www.adspendautopsy.com/images/smart-bidding-hero.png">
+<meta name="twitter:image" content="https://www.adspendautopsy.com/smart-bidding-hero.png">
 
 <link rel="icon" href="/logo-light.png">
 <link rel="apple-touch-icon" href="/logo-light.png">
@@ -48,7 +48,7 @@
   "@type": "Article",
   "headline": "How Does Google Smart Bidding Actually Work? (And When It Won't Work for You)",
   "description": "A plain-English guide to how Google Smart Bidding works, why it needs enough conversions to learn, and how to tell if your account is ready.",
-  "image": "https://www.adspendautopsy.com/images/smart-bidding-hero.png",
+  "image": "https://www.adspendautopsy.com/smart-bidding-hero.png",
   "datePublished": "2026-11-06",
   "dateModified": "2026-11-06",
   "author": { "@type": "Organization", "name": "Ad Spend Autopsy", "url": "https://www.adspendautopsy.com/" },
@@ -188,6 +188,15 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--ink)}
 @media (max-width:480px){.nav-links{gap:12px}.nav-links a{font-size:13px}}
+
+.nav-links .dd{position:relative}
+.nav-links .dd-t{display:inline-flex;align-items:center;gap:5px}
+.nav-links .dd-caret{font-size:10px;opacity:.65}
+.nav-links .dd-menu{position:absolute;right:0;top:100%;padding-top:10px;display:none;z-index:20}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links .dd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:232px}
+.nav-links .dd-card a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;font-size:14px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav-links .dd-card a:hover{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -199,7 +208,14 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   <div class="nav-links">
     <a href="/audit">Audit</a>
     <a href="/calculator">Calculator</a>
-    <a href="/how-smart-bidding-works">Guide</a>
+    <a href="/strategy/zenroot/">Strategy</a>
+    <div class="dd">
+      <a href="/how-smart-bidding-works" class="dd-t">Guide <span class="dd-caret">&#9662;</span></a>
+      <div class="dd-menu"><div class="dd-card">
+        <a href="/how-smart-bidding-works">How Smart Bidding works</a>
+        <a href="/google-ads-conversions-but-no-leads">Conversions but no leads</a>
+      </div></div>
+    </div>
   </div>
 </div></nav>
 
@@ -210,7 +226,7 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   <p class="byline"><span>Ad Spend Autopsy</span><span class="sep">·</span><span>6 Nov 2026</span><span class="sep">·</span><span>7 min read</span></p>
 
   <figure>
-    <img src="/images/smart-bidding-hero.png" alt="Google Smart Bidding explained — how automated bidding works and when it needs enough data." style="width:100%;height:auto;border-radius:16px;display:block">
+    <img src="/smart-bidding-hero.png" alt="Google Smart Bidding explained — how automated bidding works and when it needs enough data." style="width:100%;height:auto;border-radius:16px;display:block">
   </figure>
 
   <p>We're all living in the age of AI, and long before it made its way into regular life, it was already dominant in the ad-tech space. Google launched its Smart Bidding strategies to help advertisers get the most value out of their ad spend — a genuinely useful intent.</p>
@@ -375,6 +391,21 @@ footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:v
   </section>
 </article>
 
+<style>
+.asa-strategy{max-width:760px;margin:0 auto 44px;padding:0 20px}
+.asa-strategy .asa-in{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);border-radius:18px;padding:30px 28px;text-align:center}
+.asa-strategy h2{font-weight:800;font-size:23px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-align:center}
+.asa-strategy p{color:var(--ink-2);max-width:48em;margin:0 auto 16px;font-size:15px}
+.asa-strategy a.go{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 26px;border-radius:11px;box-shadow:var(--shadow-sm)}
+.asa-strategy a.go:hover{filter:brightness(1.04)}
+</style>
+<section class="asa-strategy" aria-label="Growth strategy">
+  <div class="asa-in">
+    <h2>Growth strategy, worked through</h2>
+    <p>See how we plan a brand's growth end to end: research, the numbers, step-by-step platform setup and ready-to-use templates.</p>
+    <a class="go" href="/strategy/zenroot/">View the ZenRoot strategy</a>
+  </div>
+</section>
 <footer>Directional guidance, not a replacement for a full account review. Menu paths and thresholds reflect Google Ads in 2026 and may change.</footer>
 </main>
 </body>

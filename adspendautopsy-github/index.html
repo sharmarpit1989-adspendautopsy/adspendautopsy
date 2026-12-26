@@ -115,18 +115,34 @@ footer a{color:var(--ink-2)}
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--ink)}
 @media (max-width:480px){.nav-links{gap:12px}.nav-links a{font-size:13px}}
+
+.nav-links .dd{position:relative}
+.nav-links .dd-t{display:inline-flex;align-items:center;gap:5px}
+.nav-links .dd-caret{font-size:10px;opacity:.65}
+.nav-links .dd-menu{position:absolute;right:0;top:100%;padding-top:10px;display:none;z-index:20}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links .dd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:232px}
+.nav-links .dd-card a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;font-size:14px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav-links .dd-card a:hover{background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
 <nav class="nav"><div class="nav-in">
   <a class="brand" href="/" aria-label="Ad Spend Autopsy home">
-    <img class="logo-light" src="logo-light.png" alt="Ad Spend Autopsy">
-    <img class="logo-dark" src="logo-dark.png" alt="Ad Spend Autopsy">
+    <img class="logo-light" src="/logo-light.png" alt="Ad Spend Autopsy">
+    <img class="logo-dark" src="/logo-dark.png" alt="Ad Spend Autopsy">
   </a>
   <div class="nav-links">
     <a href="/audit">Audit</a>
     <a href="/calculator">Calculator</a>
-    <a href="/how-smart-bidding-works">Guide</a>
+    <a href="/strategy/zenroot/">Strategy</a>
+    <div class="dd">
+      <a href="/how-smart-bidding-works" class="dd-t">Guide <span class="dd-caret">&#9662;</span></a>
+      <div class="dd-menu"><div class="dd-card">
+        <a href="/how-smart-bidding-works">How Smart Bidding works</a>
+        <a href="/google-ads-conversions-but-no-leads">Conversions but no leads</a>
+      </div></div>
+    </div>
   </div>
 </div></nav>
 
@@ -200,6 +216,21 @@ footer a{color:var(--ink-2)}
   </section>
 </div>
 
+<style>
+.asa-strategy{max-width:760px;margin:0 auto 44px;padding:0 20px}
+.asa-strategy .asa-in{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);border-radius:18px;padding:30px 28px;text-align:center}
+.asa-strategy h2{font-weight:800;font-size:23px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-align:center}
+.asa-strategy p{color:var(--ink-2);max-width:48em;margin:0 auto 16px;font-size:15px}
+.asa-strategy a.go{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 26px;border-radius:11px;box-shadow:var(--shadow-sm)}
+.asa-strategy a.go:hover{filter:brightness(1.04)}
+</style>
+<section class="asa-strategy" aria-label="Growth strategy">
+  <div class="asa-in">
+    <h2>Growth strategy, worked through</h2>
+    <p>See how we plan a brand's growth end to end: research, the numbers, step-by-step platform setup and ready-to-use templates.</p>
+    <a class="go" href="/strategy/zenroot/">View the ZenRoot strategy</a>
+  </div>
+</section>
 <footer>Ad Spend Autopsy — free Google Ads audit and profit tools for SMBs and PPC managers. Directional self-checks, not a replacement for a full account review.</footer>
 </body>
 </html>

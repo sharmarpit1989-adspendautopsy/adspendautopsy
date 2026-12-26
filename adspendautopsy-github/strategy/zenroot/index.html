@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K1V146SCTV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K1V146SCTV');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenRoot Growth Strategy — Ad Spend Autopsy</title>
+<meta name="description" content="ZenRoot digital growth strategy: two plans with research, numbers, platform steps and templates. Prepared by Ad Spend Autopsy.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZenRoot Growth Strategy — Ad Spend Autopsy">
+<meta property="og:description" content="A worked-through digital growth strategy: research, the numbers, step-by-step platform setup and ready-to-use templates.">
+<meta property="og:url" content="https://www.adspendautopsy.com/strategy/zenroot/">
+<meta name="theme-color" content="#0f7052">
+<link rel="canonical" href="https://www.adspendautopsy.com/strategy/zenroot/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---- site chrome (nav, footer, tokens) ---- */
+:root{
+  --bg:#faf9f7; --surface:#ffffff; --ink:#201d1a; --ink-2:#6b6760; --muted:#9a968e;
+  --teal:#0f7052; --teal-ink:#0a5a42; --teal-soft:#e9f4ef; --line:#edece7; --line-2:#e3e1da;
+  --good:#1b7a4d; --good-soft:#e7f4ec;
+  --shadow:0 1px 2px rgba(30,25,20,.04), 0 4px 16px rgba(30,25,20,.05); --shadow-sm:0 1px 2px rgba(30,25,20,.05);
+  --font:"Rubik",system-ui,-apple-system,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141619; --surface:#1d2024; --ink:#f1f1ef; --ink-2:#a8a69e; --muted:#76746c;
+  --teal:#2ec08c; --teal-ink:#5dcaa5; --teal-soft:#15302a; --line:#2a2d33; --line-2:#33363c;
+  --good:#6fd49a; --good-soft:#142f22;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); --shadow-sm:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --surface:#1d2024; --ink:#f1f1ef; --ink-2:#a8a69e; --muted:#76746c;
+  --teal:#2ec08c; --teal-ink:#5dcaa5; --teal-soft:#15302a; --line:#2a2d33; --line-2:#33363c;
+  --good:#6fd49a; --good-soft:#142f22;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); --shadow-sm:0 1px 2px rgba(0,0,0,.3); color-scheme:dark;
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.65;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--teal-ink)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:960px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav .brand{display:flex;align-items:center}
+.nav img{height:30px;width:auto}
+.nav .logo-light{display:block} .nav .logo-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav .logo-light{display:none} :root:not([data-theme="light"]) .nav .logo-dark{display:block}}
+:root[data-theme="dark"] .nav .logo-light{display:none} :root[data-theme="dark"] .nav .logo-dark{display:block}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14.5px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+footer{border-top:1px solid var(--line);padding:26px 0 48px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--ink-2)}
+.nav .brand{display:inline-flex;align-items:center}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:480px){.nav-links{gap:12px}.nav-links a{font-size:13px}}
+
+.nav-links .dd{position:relative}
+.nav-links .dd-t{display:inline-flex;align-items:center;gap:5px}
+.nav-links .dd-caret{font-size:10px;opacity:.65}
+.nav-links .dd-menu{position:absolute;right:0;top:100%;padding-top:10px;display:none;z-index:20}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links .dd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:232px}
+.nav-links .dd-card a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;font-size:14px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav-links .dd-card a:hover{background:var(--bg);color:var(--ink)}
+</style>
+<style>
+/* ---- ZenRoot strategy page, scoped under .zr-plan so it can't leak into the site header/footer ---- */
+/* VOICE calm, warm, wellness: the same voice as zenrootonline.com ("your everyday reset")
+   IDEA a ZenRoot pack insert: botanicals across the top, one ritual card at a time, steeped in order
+   PICTURE a hand-drawn row of the range's own botanicals (hibiscus, chamomile, mint, jasmine, rose, blue pea, lavender) over the route of chapters
+   COLOUR clean white, deep leaf green ink and controls, hibiscus rose for what matters, chamomile gold for decision points
+   TYPE Marcellus display + Inter text
+   LAYOUT header: title + plan switch, botanical strip, chapter route; then the card deck with prev/next. Phone: stacked, strip cropped from the middle */
+.zr-plan{color-scheme:light dark;--bg:light-dark(#ffffff,#101612);--card:light-dark(#ffffff,#172019);--ink:light-dark(#1c2a21,#e9f0ea);--soft:light-dark(#55665b,#a7b8ac);--leaf:light-dark(#2f5d46,#7fbf9c);--leafD:light-dark(#234837,#5fa07e);--rose:light-dark(#b0204f,#f0749b);--gold:light-dark(#a66f00,#f0c25a);--line:light-dark(#e3ebe4,#26332a);--tint:light-dark(#f1f7f2,#1a261e);--petal:light-dark(#fbeef2,#2a1a20)}
+:root[data-theme=light] .zr-plan{color-scheme:light}:root[data-theme=dark] .zr-plan{color-scheme:dark}
+.zr-plan *{box-sizing:border-box;min-width:0}
+.zr-plan,.zr-plan{margin:0}
+.zr-plan{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.zr-plan h1,.zr-plan h2{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.12;margin:0}
+.zr-plan .head{padding:clamp(22px,3.5vw,40px) max(5vw,16px) 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--tint),var(--bg) 70%)}
+.zr-plan .wrap{max-width:1100px;margin:0 auto}
+.zr-plan .brand{font:500 14px Inter,sans-serif;color:var(--leaf);margin:0 0 6px}
+.zr-plan .top{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.zr-plan h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance;color:var(--leafD)}
+.zr-plan .sub{margin:10px 0 0;color:var(--soft);max-width:58ch;font-size:16.5px}
+.zr-plan .switch{display:flex;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px;gap:4px}
+.zr-plan .switch button{font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;color:var(--ink);cursor:pointer}
+.zr-plan .switch button[aria-pressed=true]{background:var(--leaf);color:#fff}
+.zr-plan button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.zr-plan .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-size:14px;color:var(--soft)}
+.zr-plan .meta b{color:var(--ink);font-weight:600;white-space:nowrap}
+.zr-plan .herbs{display:block;width:100%;height:clamp(96px,13vw,140px);margin-top:14px}
+.zr-plan .route{overflow-x:auto;padding:4px 0 10px}
+.zr-plan .route ol{list-style:none;margin:0;padding:0;display:flex;min-width:max-content;position:relative}
+.zr-plan .route ol::before{content:"";position:absolute;left:44px;right:44px;top:15px;border-top:2px dashed var(--line)}
+.zr-plan .route li{width:92px}
+.zr-plan .route button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:6px;width:100%;text-align:center;font-size:12.5px;color:var(--soft);min-height:44px}
+.zr-plan .dot{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--card);border:2px solid var(--line);position:relative;z-index:1;transition:background .25s,border-color .25s}
+.zr-plan .route li.done .dot{background:var(--tint);border-color:var(--leaf)}
+.zr-plan .route li.on .dot{background:var(--leaf);border-color:var(--leaf)}
+.zr-plan .route li.on button{color:var(--ink);font-weight:600}
+.zr-plan .main{padding:24px max(5vw,16px) 40px}
+.zr-plan .deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;padding:2px}
+.zr-plan .deck::-webkit-scrollbar{display:none}
+.zr-plan .card{flex:0 0 100%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3.4vw,40px);display:grid;gap:18px;align-content:start}
+.zr-plan .chap{font-size:14px;color:var(--leaf);font-weight:600}
+.zr-plan .card h2{font-size:clamp(27px,3.4vw,38px);text-wrap:balance}
+.zr-plan .idea{font-size:clamp(17px,1.9vw,20px);line-height:1.55;max-width:64ch;margin:0}
+.zr-plan .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.zr-plan .box{background:var(--tint);border-radius:14px;padding:16px 18px}
+.zr-plan .box h3{font:600 15px Inter,sans-serif;margin:0 0 6px;color:var(--leafD)}
+.zr-plan .box p,.zr-plan .box ul{margin:0;font-size:15.5px}
+.zr-plan .box ul{padding-left:20px}
+.zr-plan .box li+li{margin-top:5px}
+.zr-plan .wide{grid-column:1/-1;background:transparent;border:1px solid var(--line)}
+.zr-plan .fix{background:var(--petal);border:0}
+.zr-plan .fix h3{color:var(--rose)}
+.zr-plan .gate{border-left:4px solid var(--gold)}
+.zr-plan .alert{background:var(--petal);border-radius:14px;padding:14px 18px;font-size:15.5px}
+.zr-plan .alert b{color:var(--rose)}
+.zr-plan table{border-collapse:collapse;width:100%;font-size:15px}
+.zr-plan th,.zr-plan td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.zr-plan th{font-weight:600;color:var(--soft);font-size:14px}
+.zr-plan td.n,.zr-plan th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.zr-plan tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
+.zr-plan .scroll{overflow-x:auto}
+.zr-plan .tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.zr-plan .t-hero{background:var(--leaf);color:#fff}.zr-plan .t-gate{background:var(--tint);color:var(--leafD);border:1px solid var(--leaf)}.zr-plan .t-season{background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}.zr-plan .t-risk{background:var(--petal);color:var(--rose)}
+.zr-plan .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.zr-plan .nav button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.zr-plan .nav button.go{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.zr-plan .nav button:disabled{opacity:.4;cursor:default}
+.zr-plan .count{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.zr-plan .bar{height:4px;background:var(--line);border-radius:4px;flex:1 1 160px;overflow:hidden}
+.zr-plan .bar i{display:block;height:100%;background:var(--rose);width:0;transition:width .3s}
+.zr-plan .foot{font-size:13.5px;color:var(--soft);margin-top:26px}
+.zr-plan a{color:var(--rose)}
+.zr-plan .found{background:var(--card);border:1px solid var(--leaf)}
+.zr-plan .found h3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-right:8px;vertical-align:1px}
+.zr-plan .src{color:var(--soft);font-size:13.5px}
+.zr-plan .src a{color:var(--leaf)}
+.zr-plan .mathb{background:color-mix(in srgb,var(--gold) 10%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.zr-plan .mathb h3{color:var(--gold)}
+.zr-plan .platb{background:var(--card);border:1px solid var(--line)}
+.zr-plan .plat+.plat{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.zr-plan .pname{display:inline-block;font-size:13px;font-weight:600;background:var(--leaf);color:#fff;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.zr-plan .plat ol{margin:0;padding-left:22px;font-size:15px}
+.zr-plan .plat li+li{margin-top:5px}
+.zr-plan .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.zr-plan .ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.zr-plan .ins label{display:grid;gap:4px;font-size:13.5px;color:var(--soft);font-weight:500}
+.zr-plan .ins input,.zr-plan .ins select{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.zr-plan .ins input:focus,.zr-plan .ins select:focus{outline:3px solid var(--gold);outline-offset:1px}
+.zr-plan .big{background:var(--leaf);color:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:2px}
+.zr-plan .big span{font-size:13.5px;opacity:.85}.zr-plan .big b{font:400 clamp(32px,4vw,44px) Marcellus,Georgia,serif}.zr-plan .big em{font-style:normal;font-size:13.5px;opacity:.85}
+.zr-plan .big.bad{background:var(--rose)}
+.zr-plan .ctab{margin-top:10px}.zr-plan .ctab td{font-size:14.5px}
+.zr-plan .warn{color:var(--rose);font-size:15px;margin:8px 0 0}
+.zr-plan .note{margin:8px 0 0;font-size:13.5px;color:var(--soft);grid-column:1/-1}
+.zr-plan .box ol{margin:0}
+@media(max-width:760px){.zr-plan .calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.zr-plan .ins{grid-template-columns:minmax(0,1fr)}}
+.zr-plan .tplb{background:var(--tint)}
+.zr-plan .dls{display:flex;flex-wrap:wrap;gap:10px}
+.zr-plan .dl{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--leaf);background:var(--card);color:var(--leafD);font:600 14.5px Inter,sans-serif;cursor:pointer}
+.zr-plan .dl:hover{background:var(--leaf);color:#fff}
+.zr-plan .ext{font-size:11.5px;font-weight:700;background:var(--leaf);color:#fff;border-radius:999px;padding:4px 8px}
+.zr-plan .dl:hover .ext{background:#fff;color:var(--leaf)}
+.zr-plan .res{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.zr-plan .res h2{font-size:clamp(26px,3vw,34px);color:var(--leafD)}
+.zr-plan .ressub{color:var(--soft);margin:8px 0 18px;max-width:62ch}
+.zr-plan .resgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.zr-plan .rescard{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start;background:var(--card)}
+.zr-plan .rescard h3{margin:0;font:600 16px Inter,sans-serif}
+.zr-plan .rescard p{margin:0;font-size:14.5px;color:var(--soft)}
+.zr-plan .rescard .dl{justify-self:start}
+.zr-plan .byline{font-size:13.5px;color:var(--soft);margin-top:10px}
+.zr-plan .byline a{color:var(--leaf)}
+@media(max-width:700px){.zr-plan .grid{grid-template-columns:minmax(0,1fr)}.zr-plan .route li{width:80px}}
+@media(prefers-reduced-motion:reduce){.zr-plan *{transition:none!important}}
+.zr-plan h1,.zr-plan h2{text-align:left}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="/" aria-label="Ad Spend Autopsy home">
+    <img class="logo-light" src="/logo-light.png" alt="Ad Spend Autopsy">
+    <img class="logo-dark" src="/logo-dark.png" alt="Ad Spend Autopsy">
+  </a>
+  <div class="nav-links">
+    <a href="/audit">Audit</a>
+    <a href="/calculator">Calculator</a>
+    <a href="/strategy/zenroot/" aria-current="page">Strategy</a>
+    <div class="dd">
+      <a href="/how-smart-bidding-works" class="dd-t">Guide <span class="dd-caret">&#9662;</span></a>
+      <div class="dd-menu"><div class="dd-card">
+        <a href="/how-smart-bidding-works">How Smart Bidding works</a>
+        <a href="/google-ads-conversions-but-no-leads">Conversions but no leads</a>
+      </div></div>
+    </div>
+  </div>
+</div></nav>
+
+<div class="zr-plan">
+<header class="head">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p class="brand">ZenRoot · Digital growth strategy · Prepared by Ad Spend Autopsy</p>
+    <h1>Your everyday reset, grown into a brand</h1>
+    <p class="sub" id="sub"></p>
+   </div>
+   <div class="switch" role="group" aria-label="Choose plan">
+    <button id="bA" aria-pressed="true">Plan A · Full-scale</button>
+    <button id="bB" aria-pressed="false">Plan B · Lean</button>
+   </div>
+  </div>
+  <div class="meta" id="meta"></div>
+  <svg class="herbs" viewBox="0 0 1100 140" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Botanicals from the ZenRoot range: hibiscus, chamomile, mint, jasmine, rose, blue pea and lavender">
+   <defs>
+    <g id="leaf"><path d="M0 0C10-14 30-16 40-4C28 6 10 8 0 0Z" fill="#4f8a69"/><path d="M2 0C14-4 26-6 38-4" stroke="#2f5d46" stroke-width="1" fill="none"/></g>
+    <g id="mintleaf"><path d="M0 0C8-16 28-18 34-2C24 8 8 8 0 0Z" fill="#6aa985"/></g>
+   </defs>
+   <path d="M0 136H1100" stroke="currentColor" stroke-opacity=".12"/>
+   <g transform="translate(90 0)"><path d="M0 136C2 110 -4 90 0 70" stroke="#2f5d46" stroke-width="3" fill="none"/><use href="#leaf" transform="translate(0 112) rotate(-30)"/><use href="#leaf" transform="translate(0 98) scale(-1 1) rotate(-30)"/><g transform="translate(0 56)"><circle r="20" cx="0" cy="-16" fill="#c2185b"/><circle r="20" cx="15" cy="-5" fill="#d23a6e"/><circle r="20" cx="9" cy="13" fill="#b0204f"/><circle r="20" cx="-9" cy="13" fill="#c2185b"/><circle r="20" cx="-15" cy="-5" fill="#d23a6e"/><circle r="7" fill="#5c0a26"/><circle r="3" cx="0" cy="-12" fill="#f2c14e"/></g></g>
+   <g transform="translate(250 0)"><path d="M0 136C0 116 6 100 4 84" stroke="#2f5d46" stroke-width="2.5" fill="none"/><path d="M-30 136C-28 118 -24 108 -22 98" stroke="#2f5d46" stroke-width="2" fill="none"/><g transform="translate(4 74)" fill="#fff" stroke="#d9d3c4"><ellipse rx="6" ry="15" cy="-14"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(45)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(90)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(135)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(180)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(225)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(270)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(315)"/></g><circle cx="4" cy="74" r="9" fill="#e8b923"/><g transform="translate(-22 90) scale(.6)" fill="#fff" stroke="#d9d3c4"><ellipse rx="6" ry="15" cy="-14"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(60)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(120)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(180)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(240)"/><ellipse rx="6" ry="15" cy="-14" transform="rotate(300)"/></g><circle cx="-22" cy="90" r="6" fill="#e8b923"/></g>
+   <g transform="translate(410 0)"><path d="M0 136V54" stroke="#3f7d5f" stroke-width="3"/><use href="#mintleaf" transform="translate(0 120) rotate(-20)"/><use href="#mintleaf" transform="translate(0 112) scale(-1 1) rotate(-20)"/><use href="#mintleaf" transform="translate(0 94) rotate(-25) scale(.9)"/><use href="#mintleaf" transform="translate(0 86) scale(-.9 .9) rotate(-25)"/><use href="#mintleaf" transform="translate(0 68) rotate(-35) scale(.75)"/><use href="#mintleaf" transform="translate(0 62) scale(-.75 .75) rotate(-35)"/></g>
+   <g transform="translate(560 0)"><path d="M0 136C-4 112 8 96 2 70" stroke="#2f5d46" stroke-width="2.5" fill="none"/><use href="#leaf" transform="translate(1 104) scale(.8) rotate(-20)"/><g transform="translate(2 62)" fill="#fffdf6" stroke="#e5dcc6"><path d="M0 0C-6-10 -4-22 0-24C4-22 6-10 0 0Z"/><path d="M0 0C-6-10 -4-22 0-24C4-22 6-10 0 0Z" transform="rotate(72)"/><path d="M0 0C-6-10 -4-22 0-24C4-22 6-10 0 0Z" transform="rotate(144)"/><path d="M0 0C-6-10 -4-22 0-24C4-22 6-10 0 0Z" transform="rotate(216)"/><path d="M0 0C-6-10 -4-22 0-24C4-22 6-10 0 0Z" transform="rotate(288)"/></g><circle cx="2" cy="62" r="3.5" fill="#e8b923"/></g>
+   <g transform="translate(710 0)"><path d="M0 136C4 112 -4 96 0 74" stroke="#2f5d46" stroke-width="3" fill="none"/><use href="#leaf" transform="translate(0 116) rotate(-25)"/><use href="#leaf" transform="translate(0 102) scale(-1 1) rotate(-25)"/><g transform="translate(0 58)"><circle r="22" fill="#e58aa5"/><path d="M-14-4C-10-18 10-18 14-4C8 6 -8 6 -14-4Z" fill="#d86a8b"/><path d="M-9 2C-6-10 6-10 9 2C5 9 -5 9 -9 2Z" fill="#c2185b"/><path d="M-4 0C-2-6 2-6 4 0" stroke="#8e1240" stroke-width="2" fill="none"/></g></g>
+   <g transform="translate(860 0)"><path d="M0 136C-2 114 4 96 0 80" stroke="#2f5d46" stroke-width="2.5" fill="none"/><use href="#leaf" transform="translate(0 112) scale(.8) rotate(-30)"/><use href="#leaf" transform="translate(0 100) scale(-.8 .8) rotate(-30)"/><g transform="translate(0 66)"><path d="M0 14C-24 8 -26-18 -6-22C0-24 4-22 6-20C26-18 24 8 0 14Z" fill="#2b4fb8"/><path d="M0 8C-10 4 -12-8 -2-10C2-11 4-10 6-8C12-4 8 6 0 8Z" fill="#fff" opacity=".85"/><circle cy="-1" r="3" fill="#f2c14e"/></g></g>
+   <g transform="translate(1010 0)"><path d="M0 136V40" stroke="#4f8a69" stroke-width="2.5"/><path d="M-14 136V64" stroke="#4f8a69" stroke-width="2"/><g fill="#8a6fc4"><ellipse cx="-4" cy="44" rx="4" ry="7"/><ellipse cx="4" cy="52" rx="4" ry="7"/><ellipse cx="-4" cy="60" rx="4" ry="7"/><ellipse cx="4" cy="68" rx="4" ry="7"/><ellipse cx="-4" cy="76" rx="4" ry="7"/><ellipse cx="-18" cy="68" rx="3.5" ry="6"/><ellipse cx="-10" cy="76" rx="3.5" ry="6"/><ellipse cx="-18" cy="84" rx="3.5" ry="6"/></g></g>
+  </svg>
+  <nav class="route" aria-label="Chapters"><ol id="route"></ol></nav>
+ </div>
+</header>
+<main class="main">
+ <div class="wrap">
+  <div class="deck" id="deck" tabindex="0" aria-label="Strategy cards"></div>
+  <div class="nav">
+   <button id="prev">Previous</button>
+   <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+   <span class="count" id="count"></span>
+   <button id="next" class="go">Next</button>
+  </div>
+  <section class="res" id="templates" aria-labelledby="restitle">
+   <h2 id="restitle">Templates to download</h2>
+   <p class="ressub">Ready-made Excel and Word files for running the plan. Yellow cells are for your team to fill; everything else calculates.</p>
+   <div class="resgrid" id="resgrid"></div>
+  </section>
+  <p class="foot">Swipe, use the arrow keys or tap a chapter. Each card shows what we found (with sources), the numbers worked for ZenRoot, and the click-path in each platform. Product names, prices and current state from <a href="https://www.zenrootonline.com/collections/all">zenrootonline.com</a>, <a href="https://www.amazon.in/Zenroot-Supports-Refreshing-Infused-Natural/dp/B0FHH3QCNX">Amazon</a> and <a href="https://www.desidime.com/deals/save-40-on-zenroot-pyramid-teabags">DesiDime</a>, November 2026. Running costs and fees are planning estimates. Rules and fees cited from FSSAI reporting (<a href="https://www.business-standard.com/india-news/fssai-asks-food-businesses-to-stop-calling-herbal-infusions-tea-125122500406_1.html">Business Standard</a>), <a href="https://press.aboutamazon.com/in/2026/3/amazon-announces-zero-referral-fees-on-over-12-5-crore-products-sellers-to-save-up-to-70-in-fees">Amazon India</a>, <a href="https://transparency.meta.com/en-gb/policies/ad-standards/restricted-goods-services/health-wellness">Meta</a>, <a href="https://www.ascionline.in/wp-content/uploads/2023/08/GUIDELINES-FOR-INFLUENCER-ADVERTISING-IN-DIGITAL-MEDIA.pdf">ASCI</a> and <a href="https://upgrowth.in/influencer-marketing-pricing-india/">upGrowth</a>.</p>
+ </div>
+</main>
+<div class="wrap zr-byline" style="padding:0 max(5vw,16px) 32px"><p class="byline">Prepared for ZenRoot by <a href="https://adspendautopsy.com">Ad Spend Autopsy</a>, November 2026. Confidential: for ZenRoot’s internal use.</p></div>
+</div>
+
+<footer>Ad Spend Autopsy — free Google Ads audit and profit tools for SMBs and PPC managers. Directional self-checks, not a replacement for a full account review.</footer>
+<script>
+{
+const L=(t,u)=>'<a href="'+u+'">'+t+'</a>';
+const S={
+fssai:['Business Standard on the FSSAI tea directive','https://www.business-standard.com/india-news/fssai-asks-food-businesses-to-stop-calling-herbal-infusions-tea-125122500406_1.html'],
+amzfee:['Amazon India zero referral fee announcement','https://press.aboutamazon.com/in/2026/3/amazon-announces-zero-referral-fees-on-over-12-5-crore-products-sellers-to-save-up-to-70-in-fees'],
+amzclose:['Amazon.in fee updates, March 2026','https://sellercentral.amazon.in/seller-forums/discussions/t/5edc203d-8623-4838-8ed3-b3fc6289cb45'],
+fk:['Business Standard on Flipkart zero commission','https://www.business-standard.com/amp/companies/news/flipkart-zero-commission-value-commerce-125111401468_1.html'],
+metahw:['Meta Health and Wellness ad policy','https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness'],
+metaph:['Meta Personal Health and Appearance policy','https://transparency.meta.com/policies/ad-standards/objectionable-content/personal-health-and-appearance'],
+metaflow:['Jon Loomer on the 2026 Advantage+ campaign setup','https://www.jonloomer.com/advantage-plus-campaign/'],
+capi:['Shopify help: Facebook data sharing levels','https://help.shopify.com/en/manual/promoting-marketing/analyze-marketing/meta-data-sharing'],
+asci:['ASCI influencer guidelines','https://www.ascionline.in/wp-content/uploads/2023/08/GUIDELINES-FOR-INFLUENCER-ADVERTISING-IN-DIGITAL-MEDIA.pdf'],
+ascih:['ASCI 2025 update for health influencers','https://www.storyboard18.com/amp/advertising/asci-modifies-influencer-guidelines-update-for-health-and-finfluencers-63523.htm'],
+imarc:['IMARC India herbal tea market report','https://www.marketresearch.com/IMARC-v3797/India-Herbal-Tea-43916884'],
+blue:['D2C Insider on Blue Tea','https://pulse.d2cinsider.com/profitable-bootstrapped-d2c-brand-blue-tea-targets-%e2%82%b965-cr-in-fy26-strengthens-quick-commerce-and-non-metro-expansion/'],
+infl:['upGrowth influencer pricing India 2026','https://upgrowth.in/influencer-marketing-pricing-india/'],
+email:['Shopify Email pricing','https://help.shopify.com/manual/promoting-marketing/create-marketing/shopify-email/shopify-email-cost'],
+interakt:['Interakt pricing summary','https://echai.ventures/d2c/r/interakt-pricing--t5-d2c-r029'],
+wa:['WhatsApp API rates in India','https://whautomate.com/whatsapp-business-api-pricing-india'],
+coll:['ZenRoot product collection','https://www.zenrootonline.com/collections/all'],
+blog:['ZenRoot blog','https://www.zenrootonline.com/blogs/news'],
+amzlst:['ZenRoot Lemon Green Tea on Amazon','https://www.amazon.in/Zenroot-Supports-Refreshing-Infused-Natural/dp/B0FHH3QCNX'],
+amz278:['Amazon search showing a ZenRoot listing at ₹278','https://www.amazon.in/rooibos-tea/s?k=rooibos+tea&page=2'],
+desi:['DesiDime: ZenRoot 40% Amazon promotion','https://www.desidime.com/deals/save-40-on-zenroot-pyramid-teabags'],
+pmax:['Google help: Performance Max for Shopify','https://support.google.com/merchants/answer/13421604'],
+rar:['eDesk on Amazon’s Request a Review button','https://www.edesk.com/blog/amazon-request-a-review-button'],
+vine:['Amazon Vine eligibility','https://sell.amazon.com/programs/vine'],
+vinein:['AMAN Central on Vine in India','https://amancentral.com/?p=40127']
+};
+const src=k=>L(S[k][0],S[k][1]);
+const F=(text,...keys)=>text+(keys.length?' <span class="src">('+keys.map(src).join('; ')+')</span>':'');
+const NAMING='<div class="alert"><b>Before any ad spend: the naming rule.</b> Since 24 December 2025, FSSAI says “tea” can only name drinks made from the tea plant. Jasmine Green, Lemon Green, Peach Black, SlimTox Energy and Royal Kashmiri Kahwa can keep the word. Digestion, Sleep, Kadha, Constipation, Diabetes, Lemongrass Mint Mulethi and Jasmine Fruity Rose need new names, such as “Digestion Infusion”, on packs, the website, Amazon and ads.</div>';
+
+const RES={"calc":{"f":"ZenRoot_Unit_Economics_Calculator.xlsx","t":"Unit economics calculator","d":"Contribution, break-even ROAS and ACoS, target cost per order and customer value for all 13 products."},"weekly":{"f":"ZenRoot_Weekly_Performance_Sheet.xlsx","t":"Weekly performance sheet","d":"13-week tracker for Meta, Amazon, Google and repeat customers, plus day-30/60/90 targets."},"budget":{"f":"ZenRoot_90_Day_Budget.xlsx","t":"90-day budget","d":"Plan A and Plan B budgets with actuals and variance."},"check":{"f":"ZenRoot_Launch_Checklist.xlsx","t":"Launch checklist","d":"Every setup task by week, with platform click-paths, owners and status."},"amz":{"f":"ZenRoot_Amazon_Tracker.xlsx","t":"Amazon tracker","d":"Hero listing audit, weekly ACoS against break-even, and a search-term harvest sheet."},"cal":{"f":"ZenRoot_Content_Calendar.xlsx","t":"Content calendar","d":"12 weeks of slots by platform, format and pillar, with example hooks."},"crm":{"f":"ZenRoot_Partner_Tracker.xlsx","t":"Partner tracker","d":"B2B lead pipeline with codes, commission due and a summary by partner type."},"brief":{"f":"ZenRoot_Creator_Brief.docx","t":"Creator brief","d":"What to film, what not to say, ASCI disclosure and key facts."},"wa":{"f":"ZenRoot_WhatsApp_Email_Scripts.docx","t":"WhatsApp and email scripts","d":"Seven ready-to-load messages with timing and template types."},"zip":{"f":"ZenRoot_Templates.zip","t":"All templates (ZIP)","d":"Every spreadsheet and document above in one download."}};
+const TPL={'ZenRoot’s numbers, worked through':['calc'],'Meta ads: priority one':['weekly','calc'],'Meta ads to the website':['weekly','calc'],'Amazon: fix, then grow':['amz'],'Amazon: fix the heroes':['amz'],'Reorders on WhatsApp and email':['wa'],'WhatsApp and email':['wa'],'Instagram and the ZenRoot Circle':['cal'],'One creator, everything reused':['cal','brief'],'Creators, Digital PR and LinkedIn':['brief'],'Partners and distribution':['crm'],'Dietitians in one city':['crm'],'90 days, three gates':['check'],'The plan and its gates':['check'],'What it costs to run':['budget'],'Team, tools and rhythm':['weekly','check'],'Where ZenRoot starts from':['amz','check'],'Claims you can defend':['brief','check'],'A website that converts':['check'],'Every channel has a job':['weekly'],'Strategy fee: what you pay for':['zip']};
+const dlb=k=>'<a class="dl" href="resources/'+RES[k].f+'" download><span class="ext">'+RES[k].f.split('.').pop().toUpperCase()+'</span>'+RES[k].t+'</a>';
+/* ---- platform click-paths ---- */
+const P={
+capi:{n:'Shopify + Meta tracking',s:['Shopify admin → Sales channels → Facebook & Instagram → Settings → Share data settings → choose Maximum. This turns on the Conversions API alongside the pixel.','Meta Events Manager → your pixel → Test events → place a test order and confirm Purchase arrives from both Browser and Server.','Shopify admin → Apps → install Google & YouTube → connect Google Analytics 4 so orders flow into GA4.']},
+meta:{n:'Meta Ads Manager',s:['Ads Manager → Create → objective Sales. Since early 2026 the Advantage+ setup is on by default in the same flow.','Conversion location: Website; event: Purchase; dataset: ZenRoot pixel.','Budget: campaign budget ₹1,500 a day (Plan B: ₹800). Audience: Advantage+ audience, location India; add age 25–45 as a suggestion (18+ minimum for anything weight-related).','Placements: Advantage+ placements. Ads: upload 8–10 creatives; add URL parameters utm_source=meta&utm_medium=paid&utm_campaign=heroes.','After 7 days: Breakdown → By delivery → Audience type to see new versus existing customers. Pause ads at twice the target CPA with no sale.']},
+gads:{n:'Google Merchant Center and Google Ads',s:['Shopify → Google & YouTube app → connect Google account → create or select a Merchant Center account → sync products.','Merchant Center → Products → Needs attention: fix disapprovals (titles must use compliant names).','Link a Google Ads account and billing, then create a Performance Max campaign from Merchant Center or Google Ads: ₹1,000 a day, bidding Maximise conversion value.','Google Ads → New campaign → Sales → Search: exact-match keywords [zenroot], [zenroot tea], ₹200 a day, to protect the brand name.','After 30+ conversions, set a target ROAS a little above your break-even ROAS from the calculator.']},
+amzrev:{n:'Amazon Seller Central: reviews',s:['Orders → Manage Orders → open an order → Request a Review (top right). It works 5 to 30 days after delivery, once per order.','If Brand Registry is active: Advertising → Vine (needs a Professional account and an FBA offer; the India rollout is gated, so check if the menu appears).','Pack insert: thank the buyer and point to brewing tips; never offer anything in exchange for a review.']},
+amzads:{n:'Amazon Ads console',s:['Seller Central → Advertising → Campaign Manager → Create campaign → Sponsored Products → Automatic targeting.','Add only the hero ASINs; daily budget ₹500; default bid as suggested.','After 14 days: Reports → Advertising reports → Search term report. Copy converting terms into a new Manual campaign with Exact match; add terms with clicks but no sales as Negative exact.','With Brand Registry and 15+ reviews: Create campaign → Sponsored Brands, using the brand logo and three heroes.']},
+amzlist:{n:'Amazon listing fixes',s:['Inventory → Manage All Inventory → Edit on each hero: title with compliant name, five benefit bullets, seven images, backend search terms.','Pricing: set the hero price within a few rupees of the website price; schedule Deals or Coupons only for sale events.','Brand Registry check: brandregistry.amazon.in → if not enrolled, the trademark owner submits the trademark (registered or applied for).','A+ Content Manager (needs Brand Registry) → create a module set: reset moment, ingredients, how to brew, comparison chart of the range.']},
+wa:{n:'Interakt and Shopify',s:['Shopify App Store → install Interakt → connect a WhatsApp Business API number and your Shopify store.','Interakt → Automation: turn on Abandoned cart and Order updates (shipped, delivered) using utility templates.','Create marketing templates for the day-2 brewing guide, day-10 review request, day-16 reorder and day-60 win-back; submit them for Meta approval.','Shopify App Store → install Shopify Subscriptions → offer subscribe-and-save every 20 days on the heroes.']},
+site:{n:'Shopify storefront',s:['Online Store → Themes → Customize → Products → default product: move reviews block directly under the Add to cart button; add a “When to drink / How to brew” block.','Install a reviews app with photo reviews (for example Judge.me) and import existing ratings.','Edit the Find Your Tea quiz so the final screen asks for a WhatsApp number before showing the recommended blend.','Settings → Checkout: keep COD and the 5% prepaid discount; show estimated delivery dates.']},
+ig:{n:'Instagram, WhatsApp community',s:['Meta Business Suite → Planner → schedule the week: 4 reels, 2 carousels, daily stories.','WhatsApp app → Communities → New community “ZenRoot Circle” with Announcements, Learn and Challenge groups.','Add the community link to the Instagram bio, the post-purchase WhatsApp message and the thank-you page.']},
+looker:{n:'Looker Studio dashboard',s:['lookerstudio.google.com → Blank report → Add data → Google Analytics and Google Ads.','Export Meta and Amazon weekly numbers into a Google Sheet and add it as a data source.','One page: spend, orders, revenue, ROAS by channel, new versus returning customers, repeat rate.']}
+};
+
+/* ---- calculator defaults ---- */
+const RANGE=[['Digestion Tea','₹529','<span class="tag t-hero">Hero</span>','After-meal heaviness. Ajwain, mint, triphala; caffeine-free.'],['Sleep Tea','₹529','<span class="tag t-hero">Hero</span>','Stress that stays. Chamomile and lemongrass for winding down.'],['Jasmine Green Tea','₹429','<span class="tag t-gate">Starter</span>','Lowest price, a true tea that keeps its name, an easy swap for chai.'],['Lemon Green Tea','₹429','<span class="tag t-gate">Starter</span>','Light, bright cup after meals; pairs with Digestion.'],['Kadha, Throat Care, Royal Kashmiri Kahwa','₹529–549','<span class="tag t-season">Seasonal</span>','Winter and monsoon pushes, gift boxes, corporate gifting.'],['Jasmine Fruity Rose, Peach Black','₹529–549','<span class="tag t-season">Lifestyle</span>','No added sugar; content and gifting, not paid ads at first.'],['Diabetes, Constipation, SlimTox','₹529–549','<span class="tag t-risk">Review first</span>','The names make health claims. No paid ads until a regulatory review.']];
+const RANGE_B=[['Digestion Tea','₹529','<span class="tag t-hero">Hero</span>','After-meal heaviness: the most universal moment.'],['Sleep Tea','₹529','<span class="tag t-hero">Hero</span>','Stress that stays: evening wind-down.'],['Jasmine Green Tea','₹429','<span class="tag t-gate">Starter</span>','Lowest price and keeps the word “tea”; goes in the sampler.'],['Everything else','₹429–549','<span class="tag t-season">Organic only</span>','Stays on the website and in WhatsApp offers; no ad spend until a gate opens.'],['Diabetes, Constipation, SlimTox','₹529–549','<span class="tag t-risk">Review first</span>','Health claims in the name. No ads until reviewed.']];
+const rt=r=>[['Product','Price','Role','Why']].concat(r);
+const START_FOUND=[F('Website: 13 products at ₹429–549 for 20 pyramid bags; a Find Your Tea quiz, star ratings, and bundle (buy 2 save 10%, buy 4 save 15%) and 5% prepaid discounts are live. No subscription, WhatsApp chat or referral programme is visible.','coll'),F('Amazon: ZENROOT already sells a wider range than the website, with keyword-led titles such as “Supports Refreshing Energy & Daily Detox (Weekly Pack)”.','amzlst','desi'),F('Amazon pricing and reviews: one listing shows ₹278 against a ₹580 MRP with 3 ratings, while most website packs sell at ₹529.','amz278'),F('A 40% Great Indian Festival promotion ran on Amazon from 22 September to 20 October 2025.','desi'),F('Blog: SEO articles open with a “Quick Summary”; no expert reviewer is credited.','blog'),'Flipkart: no ZenRoot listings found in a November 2026 search. Brand Registry, ad activity and sales could not be checked publicly.'];
+
+const OVER_A=[['What I do','Hours a month','What ZenRoot gets'],['Weekly 60-minute review with the team, plus prep','6','Decisions on budgets, creative and fixes every week'],['Meta, Google and Amazon account checks','6','Wasted spend, broken tracking and disapprovals caught early'],['Creative and listing review','4','Feedback on every new ad, reel brief and Amazon listing before it goes live'],['Monthly gate review and written report','4','A clear go / hold decision on next month’s budget'],['Questions on WhatsApp or email','3','Answers within one working day'],['Quarter-end planning','2','The next 90-day plan drafted with the team'],['Total','25','25 × ₹3,000 = ₹75,000 a month']];
+const OVER_B=[['What I do','Hours a month','What ZenRoot gets'],['Fortnightly review call, plus prep','3','Budget and creative decisions every two weeks'],['Meta and Amazon account checks','4','Wasted spend and listing problems caught early'],['Monthly review and written report','3','A go / hold decision on next month’s budget'],['Creative feedback and questions','3','Feedback on new ads and answers within one working day'],['Total','13','13 × ₹3,000 ≈ ₹40,000 a month']];
+
+const PLANS={
+a:{sub:'Every channel in your brief, switched on in a set order so a five-person team can run it without outside help.',
+meta:[['Team','5 people'],['90-day running cost','about ₹14.8 lakh'],['Strategy fee','₹3.5 lakh'],['Oversight (optional)','₹75,000 a month']],
+cards:[
+{c:'Start',t:'What this plan does',i:'It builds ZenRoot into an education-led wellness brand across 12 channels and a B2B partner network. Meta and Amazon lead the first 90 days, as you asked; the other channels join in order.',extra:NAMING,found:[F('The Indian herbal infusion market was about ₹2,185 crore in 2025 and is forecast to grow about 12.6% a year to 2034.','imarc'),F('Blue Tea, a bootstrapped brand in the same space, reported ₹37 crore revenue in FY25 while profitable, built on repeat buying rather than discounts.','blue'),'Your questionnaire: full engagement, all channels, Meta and Amazon first, an integrated B2B and B2C plan, weekly reports and monthly reviews.'],why:'Launching twelve channels at once would swamp a new team, so each opens behind proof from the one before.',how:['Weeks 1–3: naming and claims, tracking, product pages, reorder messages.','Month 1: Meta live; Amazon fixed and growing.','Months 2–3: Google, Flipkart, YouTube, LinkedIn, creators, then Digital PR.'],m:'One dashboard, reviewed every Monday.',f:'If the team falls behind, pause the lowest-priority channel first: LinkedIn, then YouTube long-form.'},
+{c:'Start',t:'Where ZenRoot starts from',i:'A public check in November 2026 shows a brand already in motion: a working store, a live Amazon range and an SEO blog. This plan builds on those rather than starting over.',found:START_FOUND,why:'Rebuilding what already works wastes the first month. The gaps are where the money is.',table:[['Channel','Today','What this plan changes'],['Website','Quiz, ratings, bundles live','Quiz captures WhatsApp; photo reviews; subscription; referral'],['Amazon','Wide range, keyword titles, 2025 festival promotion','Price parity, reviews, compliant titles, ads on heroes'],['Blog','Quick Summary SEO articles','Named dietitian reviewer; product links'],['WhatsApp and email','Nothing visible','Six reorder flows'],['Flipkart','No listings found','Launch in month 2']],m:'Seller Central and Shopify screenshots in week 1 confirm the starting numbers.',f:'Where Seller Central shows something different (for example Brand Registry already active), skip that step.'},
+{c:'Range',t:'Every product gets a job',i:'Thirteen blends on the website, more on Amazon. Two lead the ads, two bring people in at the lowest price, the rest support seasons and gifting.',found:[F('Website prices: ₹429 for Jasmine Green, Lemon Green and Lemongrass Mint Mulethi; ₹529–549 for the rest. Ratings shown range from 4.3 to 4.9.','coll'),F('Amazon also lists Matcha, Stress & Anxiety, SlimTox Relax, Anti-Aging, Chamomile Rose Mint and Blue Tea Mint.','desi','amzlst')],why:'Ads, reviews and stock work best concentrated. The roles also keep risky claims out of paid media.',table:rt(RANGE),m:'Margin, repeat rate and review count per product, checked at day 60.',f:'If a hero sells but rarely reorders, swap in the best repeat-seller from the starter or seasonal group.'},
+{c:'Foundation',t:'Teach before you sell',i:'ZenRoot already speaks in reset moments: after-meal heaviness, stress that stays, the heavy midday feeling. Make the brand the place that explains each moment and offers a simple ritual for it.',found:[F('The homepage groups products by “Shop by Reset Moment” and uses the line “Real herbs, thoughtful blends, and a simple daily ritual made for your everyday reset.”','coll'),F('The blog already answers questions such as stress relief and Kashmiri Kahwa benefits.','blog'),F('Blue Tea grew on repeat consumption, not discounting.','blue')],why:'Herbal wellness runs on trust. Teaching builds it and lowers what you pay for each new customer over time.',how:['Learn: what ajwain, triphala or chamomile actually do, and how to brew.','Ritual: the after-lunch cup, the evening wind-down, a 21-day reset.','Proof: sourcing, certifications, real customer moments.','Community: dietitian lives, member stories, partner cafés.'],m:'Saves and shares per post, branded search growth.',f:'Views without saves means the content entertains but does not teach; add one practical takeaway to every post.'},
+{c:'Foundation',t:'Offers that climb',i:'From a first taste to a standing order: a reset sampler, single packs, the bundles already live, then subscription and gift boxes.',found:[F('Bundles and a 5% prepaid discount are already auto-applied at checkout.','coll'),F('Amazon charges no referral fee on products under ₹1,000; Flipkart charges no commission under ₹1,000.','amzfee','fk'),'Every pack holds 20 bags, about three weeks at one cup a day.'],why:'A cheap first step lowers the risk of trying; subscription locks in the repeat order that carries the profit.',how:['Reset sampler: 5 bags each of Digestion, Sleep and Jasmine Green, under ₹400.','Single packs at the same price on the website and Amazon.','Buy 2 save 10%, buy 4 save 15%, plus 5% for paying online.','Subscribe and save every 20 days.','Seasonal gift boxes from Kahwa, Kadha and the floral blends.'],m:'Order value, share of orders on bundles, active subscriptions.',f:'If samplers sell but full packs don’t follow, put a first-pack code inside the sampler box.'},
+{c:'Foundation',t:'Claims you can defend',i:'Four rulebooks shape every word: FSSAI naming and claims, Meta’s health ad rules, ASCI influencer rules and Amazon’s review rules.',found:[F('FSSAI’s December 2025 directive: “tea” only for products from Camellia sinensis, including on e-commerce.','fssai'),F('Meta: weight-related ads must target 18+, no before-and-after images, nothing that creates negative self-perception.','metahw','metaph'),F('ASCI: clear ad labels; health influencers giving technical advice must be qualified and say so.','asci','ascih'),F('Current Amazon titles include “Constipation Relief Tea” and “Supports Youthful Skin, Collagen & Natural Glow”.','desi','amzlst')],why:'A suspended ad account or a regulator’s notice costs far more than getting the words right first.',how:['Rename the herbal blends (first card).','Make online claims match the pack label; show the FSSAI licence number on listings.','Send Diabetes, Constipation and SlimTox names and all Amazon titles to a food regulatory consultant.','Brief every creator on disclosure and qualification rules.'],m:'Ad rejections and listing suppressions: target zero.',f:'If Meta rejects an ad, remove the promised result and reframe around the ritual.'},
+{c:'Numbers',t:'ZenRoot’s numbers, worked through',i:'Every budget and target in this plan comes from one sum: what an order leaves after costs. Change the inputs below to ZenRoot’s real costs and every figure updates.',calc:true,found:['Prices are ZenRoot’s own (website, November 2026). Product cost, shipping and Amazon fees are assumptions until ZenRoot shares actuals.',F('Amazon fees for a ₹529 pack: no referral fee under ₹1,000, but closing and delivery fees still apply; check Amazon’s revenue calculator for the exact figure.','amzfee','amzclose')],why:'Without these numbers nobody knows whether an ad is making or losing money, or how much a new customer is worth.',m:'Recalculate the day ZenRoot confirms product cost and shipping.',f:'If ad platforms and Shopify disagree on orders by more than 20%, fix tracking before trusting any of these figures.',plat:['capi','looker']},
+{c:'Funnel',t:'Every channel has a job',i:'Your nine stages, from awareness to referrals, each mapped to the channels that do the work and the number that proves it.',found:['Taken from your questionnaire: Awareness → Education → Engagement → Community → Trust → Reviews → Sales → Retention → Referrals.'],why:'When sales stall, this shows which stage to fix instead of guessing.',table:[['Stage','Channels','Proof'],['Awareness','Meta video, creators, PR, Shorts','Reach, branded search'],['Education','YouTube, blog, carousels','Organic clicks, saves'],['Engagement','Reels, Find Your Tea quiz, lives','Engagement, quiz completions'],['Community','ZenRoot Circle, 21-day reset','Members, sign-ups'],['Trust and reviews','Customer moments, sourcing, press','Rating, reviews per 100 orders'],['Sales','Website, Amazon, Flipkart, Shopping','Orders, ROAS, ACoS'],['Retention and referrals','Day-16 reminders, subscriptions, refer-a-friend','Repeat rate, referred orders']],m:'The weakest stage is the first agenda item at each monthly review.',f:'Every channel should hand on to the next: reel → guide → sampler → WhatsApp circle.'},
+{c:'Channels',t:'A website that converts',i:'Improve what exists, the product pages, quiz and checkout, so visits turn into first and repeat orders.',found:[F('The Find Your Tea quiz and star ratings already exist; subscription, WhatsApp chat and referrals do not.','coll')],why:'Every rupee of media is wasted if the page doesn’t convert. At ₹302 contribution per order, lifting conversion from 1% to 1.5% makes every ad 50% more profitable.',how:['Lead with the reset moment, then when to drink, how to brew, ingredients and sourcing.','Photo reviews next to add-to-cart.','Quiz asks for WhatsApp before showing the result.','Delivery dates, COD and the 5% prepaid saving shown clearly.','One test a fortnight; keep the winner.'],plat:['site'],m:'Conversion 1% → 1.5% → 2% by day 90; add-to-cart rate; checkout completion.',f:'Plenty of traffic but few add-to-carts: the page or price. Add-to-carts without orders: shipping, delivery time or checkout.'},
+{c:'Channels',t:'Meta ads: priority one',i:'Profitable new customers from Facebook and Instagram, at or above break-even ROAS, fed by a steady flow of new ads.',found:[F('Since February 2026 Meta has merged manual and Advantage+ setup into one flow, with Advantage+ on by default.','metaflow'),F('Weight-related products: 18+ targeting and no before-and-after imagery.','metahw')],why:'Meta is where wellness discovery happens and where you asked to start.',math:['₹1,500 a day ≈ ₹45,000 a month.','At the break-even cost per order (₹302 with default costs), that buys about 149 orders and makes no profit on the first order.','At the target cost per order (₹252, break-even ROAS + 20%), it buys about 178 orders and earns about ₹50 per order before any repeat.','Each customer is worth about ₹605 over six months at two orders, so ads can pay up to that for a customer who reorders.'],how:['Advantage+ sales campaign for Digestion and Sleep (70%), sampler (20%), retargeting (10%).','8–10 ads at launch, 3–5 new each week: founder, customer moments, “my after-lunch cup”, ingredient explainers, review cards.','Raise winners by 20% every three days at most.'],plat:['meta'],m:'ROAS, cost per purchase, thumb-stop rate above 25%, CTR above 1%.',f:'Low thumb-stop: weak opening. Clicks but poor ROAS: page or offer. Rising costs on old ads: they’re tired, so refresh.'},
+{c:'Channels',t:'Amazon: fix, then grow',i:'ZenRoot already sells a wide range on Amazon. Fix reviews, pricing and claims first, then scale ads on the heroes.',found:START_FOUND.slice(1,4).concat([F('Request a Review works 5 to 30 days after delivery, once per order.','rar'),F('Vine needs Brand Registry, a Professional account and an FBA offer; in India it is a gated rollout.','vine','vinein')]),why:'Thin reviews and deep discounts waste high-intent shoppers and pull buyers away from the website.',math:['Break-even ACoS = contribution ÷ price. At ₹529 with about ₹90 of Amazon fees, an order leaves about ₹319, so ads can take up to 60% of sales before losing money.','At ₹278 the same order leaves about ₹68, so break-even ACoS falls to about 24%: almost no room for ads.','That is why the plan moves ACoS targets from 60% at launch to 40% and then 30%, and restores price parity first.'],how:['Week 2: audit with Seller Central access.','Price parity on the heroes; deals only during sale events.','Compliant titles; remove claims the regulatory review flags.','25 reviews per hero before scaling ads.','Plan the 2027 sale calendar against last year’s 40% promotion, measured on margin.'],plat:['amzlist','amzrev','amzads'],m:'Conversion, ACoS 60% → 40% → 30%, reviews 10 → 25 → 50 per hero, price gap to website.',f:'Clicks but no sales: price, main image or reviews trail competitors. High ACoS on a keyword that sells: lower the bid, don’t pause it.'},
+{c:'Channels',t:'Reorders on WhatsApp and email',i:'A 20-bag pack lasts about three weeks. Six automated messages turn that timing into the second and third order.',found:[F('No WhatsApp channel or subscription is visible on the website today.','coll'),F('Interakt Growth costs ₹2,799 a month plus Meta’s message charges.','interakt'),F('Meta charges about ₹0.86 per marketing message and ₹0.12 per utility message in India.','wa'),F('Shopify Email includes 10,000 free emails a month.','email')],why:'A daily-use product earns its profit on reorders, and reorders cost almost nothing to win.',math:['Take 1,000 first-time customers. If 20% reorder within 60 days, that is 200 orders × ₹302 = about ₹60,000 of contribution.','Messaging cost for those 1,000: about ₹2,000 in WhatsApp charges plus ₹2,799 for Interakt, roughly ₹4,800.','The same 200 orders bought through Meta at ₹252 each would cost about ₹50,000.'],how:['Abandoned cart, order updates, day-2 brewing guide, day-10 review request, day-16 reorder reminder, day-60 win-back.','At most two marketing WhatsApps a week.'],plat:['wa'],m:'60-day repeat rate 15% → 20%, revenue from automated messages, block rate under 2%.',f:'Blocks rising: too many or too salesy. Good reviews but few repeats: move the reminder a few days earlier.'},
+{c:'Channels',t:'Instagram and the ZenRoot Circle',i:'Four reels, two carousels and daily stories a week, leading into a WhatsApp community and a monthly 21-day reset.',found:['We could not verify ZenRoot’s current Instagram activity from public search; the team should share follower and reach figures in week 1.'],why:'Community is how acquisition cost falls: members reorder and bring friends.',how:['Rotate the four message pillars.','Invite every customer to the ZenRoot Circle after purchase.','Monthly challenge with a dietitian live in week 2.','Reply within 12 hours; reshare customer moments with permission.'],plat:['ig'],m:'Saves and shares, non-follower reach, Circle members, challenge completion.',f:'Low reach: weak hooks or irregular posting. Reach but no Circle growth: the join link is missing or hidden.'},
+{c:'Channels',t:'Google, SEO and YouTube',i:'Search catches demand that already exists; SEO and YouTube build free traffic that compounds for years.',found:[F('The blog already publishes Quick Summary articles across about four pages, with no expert reviewer credited.','blog'),F('Performance Max can be created from Merchant Center once the Google & YouTube app links Shopify.','pmax')],why:'An education-led brand wins search by answering what buyers actually ask.',how:['Brand search and Performance Max in month 2.','Keep two blog posts a week; add a named dietitian reviewer and product links; add one page per reset moment.','YouTube: an 8–12 minute video every fortnight, three Shorts a week.'],plat:['gads'],m:'Google ROAS, organic clicks and top-10 keywords, YouTube watch time.',f:'SEO takes four to six months; judge it by impressions growth until then.'},
+{c:'Channels',t:'Creators, Digital PR and LinkedIn',i:'Borrowed trust: creators for reach and ad content, press for credibility and links, LinkedIn for B2B deals.',found:[F('Indicative 2026 rates: nano creators ₹2,000–8,000 a reel, micro ₹8,000–80,000.','infl'),F('ASCI requires clear disclosure, and qualified health influencers for technical advice.','asci','ascih')],why:'Each adds proof that ZenRoot’s own ads can’t.',math:['Seeding 30 nano creators costs about 30 × (₹120 product + ₹70 shipping) = ₹5,700.','If 8 post and 3 of those videos beat your average ad, you have 3 proven ads for less than one micro creator fee.'],how:['Month 2: seed 30 nano creators, then pay those whose codes sell.','Month 3: Digital PR with a founder story, the herbal-tea naming change, gut health and festive Kahwa gift boxes.','LinkedIn: founder posts twice a week; outreach to HR heads for corporate gifting.'],m:'Orders per creator code, placements and links, meetings booked.',f:'Views but no orders: wrong audience, so back smaller creators whose codes sell.'},
+{c:'B2B',t:'Partners and distribution',i:'Seven partner types bring customers through people they already trust. Referral partners first; stock-holding partners once inventory is confirmed.',found:['No public partner programme exists on the website today. The terms below are starting points to test against ZenRoot’s margin, not market data.'],why:'Dietitians, gyms and cafés reach health-conscious buyers more cheaply than ads.',math:['A dietitian’s client buys Digestion at 10% off: ₹476. After 15% commission (₹71), product, shipping and payment fees, the order leaves about ₹205.','A Meta order at the ₹252 target cost leaves about ₹50 after ad spend. Each referred order is worth about four times a paid one.'],table:[['Partner','Starting terms to test'],['Dietitians','10–15% commission via code; client gets 10% off'],['Gyms','25–30% retail margin, or a referral code'],['Sales freelancers','10–20% commission on tracked sales'],['Cafés','Bulk packs, menu cards, co-branding'],['Retail and distributors','Trade margins and minimum orders set by finance'],['Corporate wellness','Volume tiers and festive gift boxes'],['Franchise','Capture leads only for 12 months']],how:['Partner page with a short form; LinkedIn and lead ads; visits in one launch city.','Every lead into a free CRM (Zoho or HubSpot) the same day, scored and allocated by city and type.','Contact within 24 hours, sample within 3 days, decision within 10 days.'],m:'Active partners 5 → 15 → 30, orders per partner, commission as a share of B2B revenue.',f:'Partners who sign but don’t sell need ready-made WhatsApp messages and a better offer for their clients.'},
+{c:'Run it',t:'Team, tools and rhythm',i:'Five hires in order, a low-cost tool stack, and a fixed meeting rhythm.',found:['Salary ranges are estimates for Delhi NCR hiring; replace them with real offers.'],why:'The plan runs without outside help only if roles and routines are clear.',table:[['Role, in hiring order','₹ a month'],['Growth and performance lead','50,000–75,000'],['Content creator and editor','25,000–40,000'],['Marketplace executive','25,000–35,000'],['Social and community executive','20,000–30,000'],['B2B partnerships executive','25,000–35,000 + incentives']],how:['Daily 15-minute check on spend, orders and stock.','Weekly 60-minute review with the dashboard and the fixes list.','Monthly gate review with Pranshu; quarterly planning.'],m:'Roadmap tasks delivered on time.',f:'Until a role is filled, the person above it covers only the essentials.'},
+{c:'Run it',t:'90 days, three gates',i:'Build, then grow, then scale. Each month ends with a gate, and next month’s budget is released only when it is met.',why:'Gates stop spend running ahead of proof.',how:['Month 1, build: naming, tracking, pages, messages, Meta live, Amazon fixes, creator seeding, first reset challenge.','Month 2, grow: Google, Flipkart, YouTube, LinkedIn, paid creators, SEO, gyms, subscriptions.','Month 3, scale: winners scaled, Flipkart ads, Digital PR, cafés and corporates, next 90-day plan.'],gate:'Gate 1: tracking verified, Meta near break-even, 10+ Amazon reviews per hero, 5 partners. Gate 2: Meta at break-even +20%, 15% repeat rate by day 60, 15 partners.',m:'By day 90: one proven acquisition channel, working reorders, 30 active partners.',f:'If a gate is missed, hold spend where it is and fix the weakest stage.'},
+{c:'Costs',t:'What it costs to run',i:'About ₹14.8 lakh over 90 days, rising only as gates are met.',found:['Media figures follow the Meta and Amazon budgets above; creator fees use the upGrowth ranges; salaries are mid-points of the team table.'],why:'The worst case is month 1 spend repeated.',budget:[['Media (Meta, Amazon, Google, Flipkart, lead ads)',55000,200000,310000],['Creator fees',15000,60000,100000],['Digital PR',0,0,40000],['Content production',40000,30000,30000],['Regulatory review (one-time)',40000,0,0],['Tools',10000,15000,20000],['Partner kits',15000,25000,30000],['Team salaries',100000,155000,185000]],m:'Actual against plan, monthly.',f:'If cash tightens, return media to month 1 levels and keep only Meta, Amazon and reorders running.',note:'Excludes product cost of samples, inventory, fulfilment and professional fees. All cost-breakdown figures are planning assumptions, not quotes — confirm actual rates before committing.'},
+{c:'Fees',t:'Strategy fee: what you pay for',i:'₹3,50,000, one time, for a plan your team can run on its own.',why:'The plan is built so it does not depend on me.',how:['This strategy finalised with ZenRoot’s real costs, margins and Seller Central data.','Ready-to-use templates: dashboard, content calendar, creator brief, partner CRM, WhatsApp scripts.','Two 3-hour workshops to hand it over to the team.','30 days of email support for questions.','Paid 50% on signing, 50% on delivery.']},
+{c:'Fees',t:'If you include me: what oversight adds',i:'₹75,000 a month, minimum three months. The team still runs everything; I check the work, catch problems early and make the monthly budget call with you.',why:'Oversight buys a second pair of expert eyes on live money. In month 3 the plan spends about ₹3.1 lakh on media; trimming even 10% of wasted spend is about ₹31,000 a month, before counting suspended accounts or rejected listings avoided. This is an illustration, not a guarantee.',table:OVER_A,how:['Extra hours beyond 25 are billed at ₹3,000, agreed in advance.','Stop any month after the minimum term with 30 days’ notice.','Not included: running the accounts, making content or managing staff. That stays with your team, which is the point of the plan.'],m:'Each monthly report shows what was found and what it saved or earned.'}
+]},
+b:{sub:'Four things done well with a team of two: Meta, Amazon, reorders on WhatsApp and a dietitian pilot. Everything else opens once these work.',
+meta:[['Team','2 people'],['90-day running cost','about ₹5.7 lakh'],['Strategy fee','₹1.5 lakh'],['Oversight (optional)','₹40,000 a month']],
+cards:[
+{c:'Start',t:'Fewer things, done well',i:'Prove that customers buy, come back and recommend, at a cost ZenRoot can afford. Then add channels, paid for by the ones before.',extra:NAMING,found:[F('Blue Tea grew to ₹37 crore in FY25 while profitable, built on repeat buying rather than discounts.','blue'),'Your questionnaire named Meta and Amazon as immediate priorities.'],why:'A small team spread across twelve channels learns slowly and burns cash.',how:['Meta ads to the website.','Amazon, fixed and focused.','WhatsApp and email for reorders.','A dietitian pilot in one city.'],m:'A weekly sheet: spend, orders, revenue, new against returning, by channel.',f:'If a channel misses target for four weeks after two rounds of fixes, pause it and move the money to what works.'},
+{c:'Start',t:'Where ZenRoot starts from',i:'A working store, a live Amazon range and an SEO blog already exist. This plan fixes and focuses them.',found:START_FOUND,why:'The quickest wins are in what exists: Amazon reviews and pricing, and the reorders nobody is asking for yet.',table:[['Channel','Today','What this plan changes'],['Website','Quiz, ratings, bundles live','Quiz captures WhatsApp; photo reviews on the heroes'],['Amazon','Wide range, thin reviews, low prices','Price parity, reviews, compliant titles on three heroes'],['WhatsApp and email','Nothing visible','Five reorder messages'],['Everything else','Blog live; Flipkart absent','Waits for a gate']],m:'Seller Central and Shopify screenshots in week 1.',f:'Where Seller Central shows something different, skip that step.'},
+{c:'Range',t:'Two heroes, one starter',i:'Digestion and Sleep carry the ads; Jasmine Green at ₹429 is the easy first try. The rest stays on the website.',found:[F('Website prices ₹429–549 for 20 pyramid bags; ratings 4.3–4.9.','coll')],why:'Two products give the ads and reviews a fighting chance.',table:rt(RANGE_B),m:'Margin and repeat rate per hero, reviewed at day 30.',f:'If a hero sells but rarely reorders, swap it at day 30.'},
+{c:'Focus',t:'One message, three offers',i:'“A small daily ritual for your everyday reset”, told through two moments people know: the heavy feeling after lunch, and the evening that won’t switch off.',found:[F('The website already sorts products by reset moment and runs buy-2 and prepaid discounts.','coll'),F('No Amazon referral fee under ₹1,000.','amzfee')],why:'One clear story is easier to make, test and remember than six.',how:['Reset sampler: 5 bags each of Digestion, Sleep and Jasmine Green, under ₹400, as the main ad offer.','Single packs at the same price on the website and Amazon.','Buy 2 save 10%, already live, for reorders.'],m:'Sampler-to-full-pack conversion; order value.',f:'If samplers don’t lead to full packs, put a first-pack code inside the sampler box.'},
+{c:'Numbers',t:'ZenRoot’s numbers, worked through',i:'Every budget and target here comes from what an order leaves after costs. Change the inputs to ZenRoot’s real costs and every figure updates.',calc:true,found:['Prices are ZenRoot’s own. Product cost, shipping and Amazon fees are assumptions until ZenRoot shares actuals.',F('No referral fee under ₹1,000 on Amazon; closing and delivery fees still apply.','amzfee','amzclose')],why:'These numbers decide when to raise a budget and when to stop.',m:'Recalculate the day ZenRoot confirms costs.',f:'If ad platforms and Shopify disagree by more than 20%, fix tracking first.',plat:['capi']},
+{c:'Engine 1',t:'Meta ads to the website',i:'Find one or two ads that bring first orders at or above break-even ROAS, then feed them.',found:[F('Meta’s 2026 setup puts Advantage+ on by default.','metaflow'),F('No before-and-after images or timed promises for health products.','metaph')],why:'Meta is where wellness discovery happens, and where you asked to start.',math:['₹800–1,000 a day ≈ ₹24,000–30,000 a month.','At the ₹252 target cost per order that is about 95–120 first orders a month.','Each one is worth about ₹605 over six months if the reorder messages work.'],how:['Advantage+ sales campaign (80%) and retargeting (20%).','Six ads at launch, two or three new each week.','Every Monday: pause ads at twice target cost with no sale, raise winners 20%.'],plat:['meta'],m:'ROAS, cost per purchase, thumb-stop above 25%, CTR above 1%.',f:'Views but no clicks: weak opening. Clicks but no orders: page, price or trust. Falling ROAS: add new ads before budget.'},
+{c:'Engine 2',t:'Amazon: fix the heroes',i:'ZenRoot is already on Amazon with a wide range. Fix reviews, pricing and claims on three listings, then grow them with ads.',found:START_FOUND.slice(1,4).concat([F('Request a Review: 5 to 30 days after delivery, once per order.','rar')]),why:'Thin reviews and deep discounts waste high-intent shoppers and undercut the website.',math:['At ₹529 an order leaves about ₹319 after assumed fees, so ads can take up to 60% of sales (break-even ACoS).','At ₹278 it leaves about ₹68: break-even ACoS of about 24%, almost no room for ads. Price parity comes first.'],how:['Review the account with Seller Central access.','Fix titles, images and prices on Digestion, Sleep and Jasmine Green.','25 reviews per hero before raising ad budgets.'],plat:['amzlist','amzrev','amzads'],m:'Conversion, ACoS under 40% by day 60, reviews per hero, price gap to website.',f:'Traffic without sales: image, price or reviews trail competitors. High ACoS on a keyword that sells: lower the bid.'},
+{c:'Reorders',t:'WhatsApp and email',i:'A 20-bag pack lasts about three weeks. Five automated messages bring the next order.',found:[F('No WhatsApp channel or subscription is visible today.','coll'),F('Interakt ₹2,799 a month; WhatsApp about ₹0.86 marketing and ₹0.12 utility per message.','interakt','wa')],why:'For a daily-use product, this is where the profit is.',math:['300 first-time customers in a month × 20% reorder = 60 extra orders × ₹302 ≈ ₹18,000 contribution.','Cost: about ₹600 in messages plus ₹2,799 for Interakt.'],table:[['When','Message'],['1 hour after abandoned cart','Reminder with cart link'],['Day 2 after delivery','How to brew and when to drink'],['Day 10','Review request'],['Day 16','Reorder link with the buy-2 offer'],['Day 60, no reorder','“We miss you” with a small incentive']],plat:['wa'],m:'Repeat rate 15% by day 60, 20% by day 90; block rate under 2%.',f:'First orders but no repeats: call 10 customers and adjust the day-16 timing.'},
+{c:'Content',t:'One creator, everything reused',i:'One content creator, with the founder on camera weekly, makes Instagram posts, ad creative and Amazon images from the same shoots.',found:[F('Nano creator reels typically cost ₹2,000–8,000 when paid.','infl'),F('ASCI disclosure rules apply to every paid post.','asci')],why:'Nothing is made twice, so a team of two keeps up.',math:['Seeding 15 nano creators a month costs about 15 × ₹190 = ₹2,850 in product and shipping.'],how:['Each week: four reels, one carousel, daily stories, two or three new ad versions.','One shoot day every two weeks.','Pay only creators whose seeded posts performed.'],plat:['ig'],m:'Posts against plan; ads made from organic content.',f:'If the team can’t keep up, drop to three reels a week and protect ad creative and WhatsApp.'},
+{c:'B2B pilot',t:'Dietitians in one city',i:'Test whether trusted professionals bring customers more cheaply than ads, before building a full partner network.',found:['No partner programme exists today. Terms are starting points to test against ZenRoot’s margin.'],why:'Their clients already ask what to drink, they hold no stock, and code-based referrals are easy to track.',math:['A referred order at 10% off with 15% commission leaves about ₹205; a Meta order at ₹252 cost leaves about ₹50.'],how:['Shortlist 40 dietitians in one city.','Offer a sample kit, a 10% client code and 10–15% commission.','Goal: 20 onboarded, 10 active by day 90.'],gate:'Day 90: if cost per order through dietitians beats Meta, expand to a second city and gyms. About the same: keep the scale. Worse, or fewer than 5 active: pause.',m:'Active partners, orders per partner, cost per order.',f:'Signed but not referring: give ready-to-send messages and a better client offer.'},
+{c:'90 days',t:'The plan and its gates',i:'Two weeks of foundation, launch in week 3, then a fixed weekly routine. A new channel opens only when its conditions hold for four weeks.',why:'Gates protect cash and the team’s attention.',how:['Weeks 1–2: naming, tracking, margins, pages, automations, Amazon account review.','Week 3: Meta live, Amazon fixes live, first shoot, dietitian shortlist.','Week 4: Amazon ads, dietitian meetings, creator packs.','Weeks 5–12: weekly routines, day-60 and day-90 reviews.'],table:[['Opens next','When'],['Google Shopping and brand search','Meta ROAS at break-even +20%'],['Flipkart','Amazon ACoS under 40%, 25+ reviews per hero'],['Seasonal pushes (Kadha, Kahwa)','Heroes profitable for four weeks'],['Paid creators','Two creator videos beat the account average'],['Gyms or a second city','Dietitian cost per order below Meta']],m:'Gates met, tracked monthly.',f:'If a gate is missed, stay at the current level and fix the weakest number.'},
+{c:'Costs',t:'What it costs to run',i:'About ₹5.7 lakh over 90 days with two people. Media rises only if ads are at or above break-even.',why:'The worst case is month 1 spend repeated.',budget:[['Meta ads',15000,50000,80000],['Amazon ads',10000,25000,40000],['Content production',15000,10000,10000],['Creator fees',5000,10000,15000],['Regulatory review (one-time)',30000,0,0],['Tools',5000,7000,8000],['Dietitian kits',5000,8000,10000],['Team (2 people)',70000,70000,70000]],m:'Actual against plan, monthly.',f:'If cash tightens, keep only the best ad and the Amazon campaign running.',note:'Excludes product cost of samples, inventory, fulfilment and professional fees. All cost-breakdown figures are planning assumptions, not quotes — confirm actual rates before committing.'},
+{c:'Fees',t:'Strategy fee: what you pay for',i:'₹1,50,000, one time, for a plan your team can run on its own.',why:'Built so it does not depend on me.',how:['The plan finalised with ZenRoot’s real costs and Seller Central data.','Templates: weekly sheet, content calendar, creator brief, WhatsApp scripts, partner tracker.','One 3-hour handover workshop and 30 days of email support.','Move to Plan A within six months and half this fee is credited. Paid 50% on signing, 50% on delivery.']},
+{c:'Fees',t:'If you include me: what oversight adds',i:'₹40,000 a month, minimum three months. The team runs everything; I review it every fortnight and make the monthly budget call with you.',why:'By month 3 this plan spends about ₹1.2 lakh a month on media. Trimming 10% of wasted spend is about ₹12,000 a month, and catching a broken pixel or a suppressed listing in days rather than weeks protects far more. This is an illustration, not a guarantee.',table:OVER_B,how:['Extra hours billed at ₹3,000, agreed in advance.','Stop any month after the minimum term with 30 days’ notice.','Not included: running accounts, making content or managing staff.'],m:'Each monthly report shows what was found and what it saved or earned.'}
+]}
+};
+
+/* ---- render ---- */
+const $=id=>document.getElementById(id);
+const deck=$('deck'),route=$('route');
+let plan='a',idx=0;
+const fmt=n=>n?n.toLocaleString('en-IN'):'–';
+const list=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const ol=a=>'<ol>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+const tbl=r=>'<div class="scroll"><table><thead><tr>'+r[0].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+r.slice(1).map(row=>'<tr'+(row[0]==='Total'?' class="tot"':'')+'>'+row.map(c=>'<td'+(/^₹[\d,]/.test(c)||/^\d+$/.test(c)?' class="n"':'')+'>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const bud=(b,note)=>{const t=[1,2,3].map(k=>b.reduce((s,r)=>s+r[k],0));return '<div class="scroll"><table><thead><tr><th>Item (₹)</th><th class="n">Month 1</th><th class="n">Month 2</th><th class="n">Month 3</th></tr></thead><tbody>'+b.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+fmt(r[1])+'</td><td class="n">'+fmt(r[2])+'</td><td class="n">'+fmt(r[3])+'</td></tr>').join('')+'<tr class="tot"><td>Total</td>'+t.map(v=>'<td class="n">'+fmt(v)+'</td>').join('')+'</tr></tbody></table></div><p class="note">'+note+'</p>'};
+const box=(h,body,cls)=>'<div class="box '+(cls||'')+'"><h3>'+h+'</h3>'+body+'</div>';
+const plat=keys=>keys.map(k=>'<div class="plat"><span class="pname">'+P[k].n+'</span>'+ol(P[k].s)+'</div>').join('');
+const CALC='<div class="calc" data-calc><div class="ins">'+
+ '<label>Product<select data-k="price"><option value="529">Digestion or Sleep · ₹529</option><option value="429">Jasmine or Lemon Green · ₹429</option><option value="549">Kahwa, Throat Care, Peach · ₹549</option><option value="278">Amazon listing today · ₹278</option></select></label>'+
+ '<label>Packs per order<select data-k="packs"><option value="1">1 pack</option><option value="2">2 packs (10% off)</option><option value="4">4 packs (15% off)</option></select></label>'+
+ '<label>Channel<select data-k="ch"><option value="web">Website, prepaid (5% off)</option><option value="amz">Amazon</option></select></label>'+
+ '<label>Product + packaging cost per pack (₹)<input type="number" inputmode="decimal" data-k="cost" value="120" min="0"></label>'+
+ '<label>Shipping per order, website (₹)<input type="number" inputmode="decimal" data-k="ship" value="70" min="0"></label>'+
+ '<label>Amazon fees per order (₹)<input type="number" inputmode="decimal" data-k="afee" value="90" min="0"></label>'+
+ '<label>Orders per customer in 6 months<input type="number" inputmode="decimal" data-k="rep" value="2" min="1" step="0.1"></label>'+
+ '<label>Monthly ad budget (₹)<input type="number" inputmode="decimal" data-k="bud" value="45000" min="0" step="1000"></label>'+
+ '</div><div class="outs"></div><p class="note">Defaults are assumptions: replace product cost, shipping and Amazon fees with ZenRoot’s real figures. Payment fee assumed at 2% on the website.</p></div>';
+const card=(x,i,n)=>'<article class="card" aria-label="Card '+(i+1)+' of '+n+'"><div class="chap">'+x.c+' · '+(i+1)+' of '+n+'</div><h2>'+x.t+'</h2><p class="idea">'+x.i+'</p>'+(x.extra||'')+'<div class="grid">'+
+ (x.found?box('What we found',list(x.found),'wide found'):'')+
+ (x.calc?box('Work it out',CALC,'wide'):'')+
+ box('Why it matters','<p>'+x.why+'</p>')+(x.m?box('How we measure it','<p>'+x.m+'</p>'):'')+
+ (x.math?box('The numbers, for ZenRoot',list(x.math),'wide mathb'):'')+
+ (x.table?box('At a glance',tbl(x.table),'wide'):'')+
+ (x.budget?box('Monthly budget',bud(x.budget,x.note),'wide'):'')+
+ (x.how?box('What to do',list(x.how),'wide'):'')+
+ (x.plat?box('Do it in the platform',plat(x.plat),'wide platb'):'')+
+ (TPL[x.t]?box('Template for this step','<div class="dls">'+TPL[x.t].map(dlb).join('')+'</div>','wide tplb'):'')+
+ (x.gate?box('Decision point','<p>'+x.gate+'</p>','wide gate'):'')+
+ (x.f?box('If it isn’t working','<p>'+x.f+'</p>','wide fix'):'')+'</div></article>';
+const r0=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function calc(el){
+ const v={};el.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=parseFloat(i.value)||0);
+ const disc=v.packs===2?.9:v.packs===4?.85:1;const amz=el.querySelector('[data-k=ch]').value==='amz';
+ let rev=v.price*v.packs*disc;if(!amz)rev*=.95;
+ const fees=amz?v.afee:rev*.02+v.ship;const contrib=rev-v.cost*v.packs-fees;
+ const out=el.querySelector('.outs');
+ if(contrib<=0){out.innerHTML='<div class="big bad"><span>Contribution per order</span><b>'+r0(contrib)+'</b></div><p class="warn">This order loses money before any advertising. Raise the price, cut cost, or do not advertise it.</p>';return}
+ const be=rev/contrib,tcpa=contrib/1.2,ltv=contrib*v.rep;
+ const rows=[['Customer pays',r0(rev)],['Costs and fees',r0(rev-contrib)],[amz?'Break-even ACoS':'Break-even ROAS',amz?Math.round(contrib/rev*100)+'%':be.toFixed(2)],['Target cost per order (break-even + 20%)',r0(tcpa)],['Value of a customer over 6 months',r0(ltv)],['Orders from the monthly budget at target cost',Math.floor(v.bud/tcpa).toLocaleString('en-IN')],['Profit on those first orders',r0(Math.floor(v.bud/tcpa)*(contrib-tcpa))]];
+ out.innerHTML='<div class="big"><span>Contribution per order</span><b>'+r0(contrib)+'</b><em>'+Math.round(contrib/rev*100)+'% of what the customer pays</em></div><table class="ctab"><tbody>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td></tr>').join('')+'</tbody></table>';
+}
+
+
+$('resgrid').innerHTML=Object.keys(RES).map(k=>'<div class="rescard"><h3>'+RES[k].t+'</h3><p>'+RES[k].d+'</p><a class="dl" href="resources/'+RES[k].f+'" download><span class="ext">'+RES[k].f.split('.').pop().toUpperCase()+'</span>Download</a></div>').join('');
+function render(){
+ const Pn=PLANS[plan],C=Pn.cards;
+ $('sub').textContent=Pn.sub;
+ $('meta').innerHTML=Pn.meta.map(m=>'<span>'+m[0]+' <b>'+m[1]+'</b></span>').join('');
+ $('bA').setAttribute('aria-pressed',plan==='a');$('bB').setAttribute('aria-pressed',plan==='b');
+ deck.innerHTML=C.map((x,i)=>card(x,i,C.length)).join('');
+ deck.querySelectorAll('[data-calc]').forEach(el=>{el.addEventListener('input',()=>calc(el));el.addEventListener('change',()=>calc(el));calc(el)});
+ const chaps=[];C.forEach((x,i)=>{if(!chaps.find(c=>c.n===x.c))chaps.push({n:x.c,i})});
+ route.innerHTML=chaps.map(c=>'<li data-i="'+c.i+'"><button data-i="'+c.i+'"><span class="dot"></span><span>'+c.n+'</span></button></li>').join('');
+ idx=0;deck.scrollLeft=0;update();
+}
+function update(){
+ const n=PLANS[plan].cards.length;
+ $('count').textContent=(idx+1)+' / '+n;
+ $('fill').style.width=((idx+1)/n*100)+'%';
+ $('prev').disabled=idx===0;$('next').disabled=idx===n-1;
+ const lis=[...route.children];let cur=0;lis.forEach((li,k)=>{if(+li.dataset.i<=idx)cur=k});
+ lis.forEach((li,k)=>{li.className=k<cur?'done':k===cur?'on':''});
+ const li=lis[cur];if(li)route.scrollTo({left:li.offsetLeft-route.clientWidth/2+li.clientWidth/2,behavior:'smooth'});
+}
+function go(i){const n=PLANS[plan].cards.length;idx=Math.max(0,Math.min(n-1,i));deck.scrollTo({left:deck.children[idx].offsetLeft-deck.offsetLeft,behavior:'smooth'});update()}
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);
+route.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+let tmr;deck.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const w=(deck.children[0]?.getBoundingClientRect().width||1)+16;const i=Math.round(deck.scrollLeft/w);if(i!==idx){idx=i;update()}},90)});
+function setPlan(p){plan=p;try{history.replaceState(null,'','#plan-'+p)}catch(e){}render()}
+$('bA').onclick=()=>setPlan('a');$('bB').onclick=()=>setPlan('b');
+plan=location.hash==='#plan-b'?'b':'a';render();
+window.addEventListener('hashchange',()=>{const p=location.hash==='#plan-b'?'b':'a';if(p!==plan){plan=p;render()}});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K1V146SCTV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K1V146SCTV');
+</script>
+
+<!-- Primary SEO -->
+<title>Google Ads Shows Conversions But No Leads? Fix Your Tracking | Ad Spend Autopsy</title>
+<meta name="description" content="Google Ads reports conversions but you're getting no real leads or sales? Nine times out of ten it's a conversion-tracking problem, not a performance one. How to reconcile the numbers and fix the settings that inflate your Conversions column.">
+<meta name="keywords" content="google ads conversions but no leads, google ads conversions but no sales, fix google ads conversion tracking, primary vs secondary conversions, count one vs every, get directions conversion">
+<meta name="author" content="Ad Spend Autopsy">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0f7052">
+<link rel="canonical" href="https://www.adspendautopsy.com/google-ads-conversions-but-no-leads">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ad Spend Autopsy">
+<meta property="og:title" content="Your Google Ads says you're getting conversions. Your phone says otherwise.">
+<meta property="og:description" content="Conversions in the dashboard but no real business coming in? It's almost always a counting problem, not a performance one. Here's how to find it and fix it.">
+<meta property="og:url" content="https://www.adspendautopsy.com/google-ads-conversions-but-no-leads">
+<meta property="og:image" content="https://www.adspendautopsy.com/conversion-tracking-hero.png">
+<meta property="og:image:alt" content="Google Ads reporting conversions while no real inquiries come in — conversion tracking quality explained.">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Google Ads shows conversions but no leads? Fix your tracking">
+<meta name="twitter:description" content="Conversions in the dashboard but a silent phone is almost always a counting problem. How to reconcile and fix it.">
+<meta name="twitter:image" content="https://www.adspendautopsy.com/conversion-tracking-hero.png">
+
+<link rel="icon" href="/logo-light.png">
+<link rel="apple-touch-icon" href="/logo-light.png">
+
+<!-- Article structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Your Google Ads says you're getting conversions. Your phone says otherwise.",
+  "description": "Why Google Ads can report conversions while no real leads or sales come in, and how to fix the conversion-tracking settings behind it.",
+  "image": "https://www.adspendautopsy.com/conversion-tracking-hero.png",
+  "datePublished": "2026-11-12",
+  "dateModified": "2026-11-12",
+  "author": { "@type": "Organization", "name": "Ad Spend Autopsy", "url": "https://www.adspendautopsy.com/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ad Spend Autopsy",
+    "logo": { "@type": "ImageObject", "url": "https://www.adspendautopsy.com/logo-light.png" }
+  },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.adspendautopsy.com/google-ads-conversions-but-no-leads" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f7; --surface:#ffffff; --ink:#201d1a; --ink-2:#4f4b45; --muted:#8f8b83;
+  --teal:#0f7052; --teal-ink:#0a5a42; --teal-soft:#e9f4ef;
+  --line:#edece7; --line-2:#e0ded7;
+  --crit:#c0442a; --crit-soft:#fbeee9; --warn:#a9790f; --warn-soft:#f8f1df; --ok:#1b7a4d; --ok-soft:#e8f4ec;
+  --shadow:0 1px 2px rgba(30,25,20,.04), 0 4px 16px rgba(30,25,20,.05);
+  --shadow-sm:0 1px 2px rgba(30,25,20,.05);
+  --font:"Rubik",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141619; --surface:#1d2024; --ink:#f1f1ef; --ink-2:#c3c1b9; --muted:#8a877f;
+  --teal:#2ec08c; --teal-ink:#5dcaa5; --teal-soft:#15302a;
+  --line:#2a2d33; --line-2:#3a3d44;
+  --crit:#f0a088; --crit-soft:#321d17; --warn:#e6b85f; --warn-soft:#2c2512; --ok:#6fd49a; --ok-soft:#142f22;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#141619; --surface:#1d2024; --ink:#f1f1ef; --ink-2:#c3c1b9; --muted:#8a877f;
+  --teal:#2ec08c; --teal-ink:#5dcaa5; --teal-soft:#15302a;
+  --line:#2a2d33; --line-2:#3a3d44;
+  --crit:#f0a088; --crit-soft:#321d17; --warn:#e6b85f; --warn-soft:#2c2512; --ok:#6fd49a; --ok-soft:#142f22;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.65;font-size:16px;
+  -webkit-font-smoothing:antialiased}
+
+/* Nav / footer — matches homepage & other article */
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:760px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav a.brand{display:inline-flex;align-items:center}
+.nav img{height:30px;width:auto}
+.nav .logo-light{display:block}
+.nav .logo-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav .logo-light{display:none}
+  :root:not([data-theme="light"]) .nav .logo-dark{display:block}}
+:root[data-theme="dark"] .nav .logo-light{display:none}
+:root[data-theme="dark"] .nav .logo-dark{display:block}
+.nav-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:480px){.nav-links{gap:12px}.nav-links a{font-size:13px}}
+
+.wrap{max-width:720px;margin:0 auto;padding:36px 20px 72px}
+
+/* Article */
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-ink);margin:0 0 12px}
+h1{font-weight:800;font-size:32px;line-height:1.14;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+.byline{color:var(--muted);font-size:13.5px;margin:0 0 26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.byline .sep{opacity:.5}
+article h2{font-weight:800;font-size:21px;line-height:1.25;letter-spacing:-.015em;margin:40px 0 14px;text-wrap:balance}
+article p{margin:0 0 18px;color:var(--ink-2)}
+article p strong{color:var(--ink);font-weight:600}
+article em{font-style:italic}
+article ul{margin:0 0 18px;padding-left:22px;color:var(--ink-2)}
+article ul li{margin:8px 0}
+article ul li strong{color:var(--ink);font-weight:600}
+article a{color:var(--teal-ink);text-underline-offset:2px}
+
+/* Image placeholder */
+.img-ph{margin:8px 0 10px;border:1.5px dashed var(--line-2);border-radius:16px;background:
+  linear-gradient(135deg,var(--teal-soft),transparent 70%),var(--surface);
+  min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;padding:28px 22px}
+.img-ph .lbl{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink)}
+.img-ph .alt{font-size:13.5px;color:var(--muted);max-width:38em}
+figure{margin:0 0 22px}
+
+/* Callout */
+.callout{margin:24px 0;border-left:4px solid var(--teal);background:var(--teal-soft);border-radius:0 14px 14px 0;padding:18px 22px;box-shadow:var(--shadow-sm)}
+.callout .k{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--teal-ink);margin:0 0 7px}
+.callout p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+/* Comparison table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);
+  background:var(--surface);margin:8px 0 24px}
+table.cmp{border-collapse:collapse;width:100%;font-size:14px}
+table.cmp th,table.cmp td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp thead th{font-weight:600;background:var(--teal-soft);color:var(--teal-ink);font-size:13.5px}
+table.cmp thead th:first-child{background:var(--surface);color:var(--muted)}
+table.cmp tbody th{font-weight:500;color:var(--ink);white-space:nowrap;background:color-mix(in srgb,var(--bg) 60%,var(--surface))}
+table.cmp td{color:var(--ink-2)}
+table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:none}
+
+/* Cleanup checklist — centrepiece */
+.cleanup{margin:28px 0;background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--teal) 28%,var(--line));border-radius:18px;box-shadow:var(--shadow);padding:26px 24px}
+.cleanup .ct{font-weight:800;font-size:19px;letter-spacing:-.01em;margin:0 0 3px;text-align:center}
+.cleanup .cs{font-size:12.5px;color:var(--muted);text-align:center;margin:0 0 18px}
+.cleanup ol{list-style:none;margin:0;padding:0}
+.cleanup li{position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}
+.cleanup li:first-child{border-top:none}
+.cleanup li .tick{position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;
+  background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.cleanup li .h{font-weight:600;color:var(--ink);font-size:15.5px;display:block;margin:0 0 2px}
+.cleanup li p{margin:0;color:var(--ink-2);font-size:14px}
+
+/* CTA */
+.cta{margin-top:40px;border-radius:18px;background:var(--teal-soft);
+  border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);padding:28px 26px}
+.cta h2{font-weight:800;font-size:20px;margin:0 0 8px;letter-spacing:-.01em}
+.cta p{color:var(--ink-2);margin:0 0 4px}
+.cta a.cta-btn{display:inline-block;margin-top:14px;background:var(--teal);color:#fff;text-decoration:none;
+  font-weight:500;font-size:15px;padding:12px 24px;border-radius:10px;box-shadow:var(--shadow-sm)}
+.cta a.cta-btn:hover{filter:brightness(1.05)}
+
+.seo-copy{margin-top:40px;color:var(--ink-2);font-size:14px;line-height:1.7}
+.seo-copy h2{color:var(--ink);font-weight:800;font-size:20px;letter-spacing:-.01em;margin:0 0 10px}
+.seo-copy p{margin:0 0 12px;max-width:60em}
+.seo-copy b{color:var(--ink);font-weight:500}
+
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;text-align:center}
+
+.nav-links .dd{position:relative}
+.nav-links .dd-t{display:inline-flex;align-items:center;gap:5px}
+.nav-links .dd-caret{font-size:10px;opacity:.65}
+.nav-links .dd-menu{position:absolute;right:0;top:100%;padding-top:10px;display:none;z-index:20}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links .dd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:232px}
+.nav-links .dd-card a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;font-size:14px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav-links .dd-card a:hover{background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="nav-in">
+  <a class="brand" href="/" aria-label="Ad Spend Autopsy home">
+    <img class="logo-light" src="/logo-light.png" alt="Ad Spend Autopsy">
+    <img class="logo-dark" src="/logo-dark.png" alt="Ad Spend Autopsy">
+  </a>
+  <div class="nav-links">
+    <a href="/audit">Audit</a>
+    <a href="/calculator">Calculator</a>
+    <a href="/strategy/zenroot/">Strategy</a>
+    <div class="dd">
+      <a href="/how-smart-bidding-works" class="dd-t">Guide <span class="dd-caret">&#9662;</span></a>
+      <div class="dd-menu"><div class="dd-card">
+        <a href="/how-smart-bidding-works">How Smart Bidding works</a>
+        <a href="/google-ads-conversions-but-no-leads">Conversions but no leads</a>
+      </div></div>
+    </div>
+  </div>
+</div></nav>
+
+<main class="wrap">
+<article>
+  <p class="eyebrow">Google Ads · Conversion tracking</p>
+  <h1>Your Google Ads says you're getting conversions. Your phone says otherwise.</h1>
+  <p class="byline"><span>Ad Spend Autopsy</span><span class="sep">·</span><span>12 Nov 2026</span><span class="sep">·</span><span>6 min read</span></p>
+
+  <figure>
+    <img src="/conversion-tracking-hero.png" alt="Google Ads reporting conversions while no real inquiries come in — conversion tracking quality explained." style="width:100%;height:auto;border-radius:16px;display:block">
+  </figure>
+
+  <p>I've heard this scenario so many times — "I've set up my conversion tracking in Google Ads, I'm seeing conversions in the Ads UI, but I'm not receiving any real business — or the quality of what comes through is poor." If you're reading this blog, then I'm guessing you've also felt, or at least observed, this in your campaign management experience. The good news is you're not alone. It's a common scenario many advertisers face. And the better news is, with some reflection and investigation, you can fix this yourself.</p>
+  <p>Before you fix it, though, it's worth confirming it's actually happening — because the number is so convincing that most people argue with their gut instead of the data. The quickest check: pick a week, note how many conversions Google Ads reported, and compare it against your real records for that same week — leads in your inbox, entries in your CRM, calls in your phone log, orders in your system. If Ads says 40 and your inbox says 6, you don't have a performance problem. You have a counting problem. And that's a very different thing to fix.</p>
+
+  <div class="callout">
+    <p class="k">The 2-minute reconciliation check</p>
+    <p>Pick one week → Google Ads reported conversions <strong>vs</strong> real leads / calls / orders in your own records. A big gap = a <strong>counting</strong> problem, not a performance problem.</p>
+  </div>
+
+  <h2>Why the Conversions column looks so inflated</h2>
+  <p>Now, the reason the "Conversions" column looks so inflated to you could be due to multiple reasons:</p>
+  <ul>
+    <li>You might be counting a conversion that's expected to happen once, multiple times. Example: the same person filling a lead form two or three times in a short window.</li>
+    <li>You might be tracking every visit on the landing page as a conversion.</li>
+    <li>Your conversion action might trigger too soon — before the actual business action takes place. Example: a call that's counted the moment it connects, even if it lasted 5 seconds and nobody spoke.</li>
+    <li>Or the same conversion is firing more than once because the tag sits on a page the visitor can reload or come back to (a "thank you" page they refresh, or land on again later).</li>
+  </ul>
+
+  <h2>Getting the setup right</h2>
+  <p>Those choices you make while setting up the conversion action are what dictate how your Conversions column gets populated. So it's important that they're in place, properly. Here are a few things you can do to make sure of it:</p>
+  <ul>
+    <li>Make sure a visitor action that can be directly tied to a business value is the one set up as your <strong>Primary</strong> conversion. In Google Ads, a goal marked Primary is what actually counts in the "Conversions" column and what your bidding optimises toward — so this single choice quietly steers where your money goes.</li>
+    <li>Depending on the nature of the business action, count the conversion cumulatively or distinctly. Google gives you this exact control under the conversion action's <strong>"Count"</strong> setting — "Every" for things like purchases (five orders should count as five), and "One" for things like a phone call or a lead form fill (the same person enquiring three times is still one lead). Getting this one toggle wrong is, on its own, enough to double or triple your numbers.</li>
+    <li>If you've also set up low-value micro-conversions — a pageview longer than 30 seconds, a click on "Add to Cart" — only keep them for visibility. Set them as <strong>Secondary</strong>, and never let them into the goals your campaign optimises for.</li>
+  </ul>
+  <p>This matters most when you're using Smart Bidding like tCPA or tROAS, because those strategies chase whatever you've told them to count. Point them at cheap micro-actions and they'll happily go find more of exactly that — cheaply. (Read more about <a href="https://www.adspendautopsy.com/how-smart-bidding-works">how Smart Bidding works</a>.)</p>
+
+  <div class="tblwrap">
+    <table class="cmp">
+      <thead><tr><th></th><th>Use "One"</th><th>Use "Every"</th></tr></thead>
+      <tbody>
+        <tr><th>Best for</th><td>Leads, phone calls, form fills, bookings</td><td>Sales, purchases, transactions</td></tr>
+        <tr><th>Why</th><td>The same person enquiring 3 times is still one lead</td><td>Five separate orders are genuinely five conversions</td></tr>
+        <tr><th>What goes wrong if reversed</th><td>One keen lead inflates to 3–4 "conversions"</td><td>Repeat buyers get undercounted, ROAS looks worse than it is</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>And for calls specifically, there's a setting people walk straight past: the <strong>minimum call length</strong> before a call is counted as a conversion. Leave it at a couple of seconds and every wrong number and instant hang-up becomes a "conversion." Set it to the length of a call where a real conversation actually starts — often 30 or 60 seconds — and the junk falls away on its own.</p>
+
+  <h2>The most common trap: "Get Directions" and "Find a Store"</h2>
+  <p>One of the most confused primary conversion actions I've seen advertisers report — across Quora, Reddit, and personal conversations — is "Get Directions" or a click on "Find a Store." You can't confidently say whether that click actually led to a sale at your store, so I'd recommend never setting these as a Primary conversion, and never using them to optimise your campaigns. Here's the trap if you do: Google will go and find you the people most likely to make that click — and then drop off right after. Your Conversions column keeps rising, the dashboard looks healthy, and yet the actual business value never shows up, because automated bidding was optimising toward the click, not the customer. You end up paying more to reach people who were always going to leave at the doorstep.</p>
+
+  <h2>Garbage in, garbage out</h2>
+  <p>It helps to remember what this system actually is under the hood: it's a forecasting model. And there's a saying in statistics — "garbage in, garbage out." The model can only be as good as the examples you feed it. Give it qualitative conversions, as close as possible to the real business action, and it learns what kind of click tends to lead to real business — and then it goes and finds more of those with genuine confidence. Feed it noise, and it learns to chase noise, very efficiently.</p>
+
+  <h2>So, the next time the dashboard lies to you</h2>
+  <p>So the next time Google Ads tells you that you had a great week and your phone stayed quiet, don't argue with the number — go and look at what it's counting. Nine times out of ten, the fix isn't more budget or a new campaign. It's a handful of settings quietly pointing the algorithm at the wrong finish line.</p>
+
+  <div class="cleanup">
+    <p class="ct">The 5-minute conversion clean-up</p>
+    <p class="cs">Run this top to bottom, then repeat the last step monthly</p>
+    <ol>
+      <li><span class="tick">✓</span><span class="h">Check what's set to Primary</span><p>Open your conversion actions — is Primary a real business action, or a proxy like Get Directions?</p></li>
+      <li><span class="tick">✓</span><span class="h">Check the Count setting</span><p>"One" for leads, "Every" for sales.</p></li>
+      <li><span class="tick">✓</span><span class="h">Demote micro-conversions to Secondary</span><p>Pageviews, Add to Cart and the like stay for visibility only — never in the optimised goals.</p></li>
+      <li><span class="tick">✓</span><span class="h">Set a sensible minimum call length</span><p>30–60 seconds, so hang-ups and wrong numbers stop counting.</p></li>
+      <li><span class="tick">✓</span><span class="h">Reconcile a week against your real records</span><p>Reported conversions vs actual leads/calls/orders — and repeat monthly.</p></li>
+    </ol>
+  </div>
+
+  <p>Open your conversion actions, check what's Primary, check the Count setting, demote the micro-conversions, set a sensible call length — and let the model start learning from conversions that actually mean something.</p>
+  <p>Clean data doesn't just make your reports honest. It's the single biggest lever you have to make Google spend your money on customers instead of clicks.</p>
+
+  <section class="cta">
+    <h2>Not sure what your account is really counting?</h2>
+    <p>Run your Google Ads export through the free Ad Spend Autopsy audit. It flags zero-conversion spend and the campaigns quietly bleeding budget — the clearest signal that your tracking (or your targeting) is pointed at the wrong finish line.</p>
+    <a class="cta-btn" href="/audit">Run the free audit</a>
+  </section>
+
+  <section class="seo-copy">
+    <h2>Google Ads conversions but no leads or sales?</h2>
+    <p>If Google Ads reports conversions but you're getting <b>no real leads or sales</b>, the issue is almost never campaign performance — it's <b>conversion tracking quality</b>. A Primary goal pointed at a proxy action, a Count setting left on "Every" for leads, undated micro-conversions feeding Smart Bidding, or a call length of two seconds will each inflate the Conversions column while your inbox stays empty.</p>
+    <p>The fix is to reconcile a week of reported conversions against your own records, then correct the handful of settings — Primary vs Secondary, Count "One" vs "Every", minimum call length — so the algorithm learns from conversions that map to genuine business value. Clean inputs are what make <b>Google Ads conversion tracking</b> trustworthy and make automated bidding buy customers instead of clicks.</p>
+  </section>
+
+<style>
+.asa-strategy{max-width:760px;margin:0 auto 44px;padding:0 20px}
+.asa-strategy .asa-in{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);border-radius:18px;padding:30px 28px;text-align:center}
+.asa-strategy h2{font-weight:800;font-size:23px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-align:center}
+.asa-strategy p{color:var(--ink-2);max-width:48em;margin:0 auto 16px;font-size:15px}
+.asa-strategy a.go{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 26px;border-radius:11px;box-shadow:var(--shadow-sm)}
+.asa-strategy a.go:hover{filter:brightness(1.04)}
+</style>
+<section class="asa-strategy" aria-label="Growth strategy">
+  <div class="asa-in">
+    <h2>Growth strategy, worked through</h2>
+    <p>See how we plan a brand's growth end to end: research, the numbers, step-by-step platform setup and ready-to-use templates.</p>
+    <a class="go" href="/strategy/zenroot/">View the ZenRoot strategy</a>
+  </div>
+</section>
+  <footer>Directional guidance, not a replacement for a full account review. Menu paths and settings reflect Google Ads in 2026 and may change.</footer>
+</article>
+</main>
+</body>
+</html>
