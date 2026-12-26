@@ -50,7 +50,7 @@
   "url": "https://www.adspendautopsy.com/audit",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any (web browser)",
-  "description": "A free Google Ads self-audit tool. Upload a performance report or campaign bulksheet and see wasted spend, broad-match exposure, budget caps, low conversion volume and ad-group bloat. All analysis runs client-side in the browser.",
+  "description": "A free Google Ads self-audit tool. Upload a performance report or campaign bulksheet and see wasted spend, broad-match exposure, budget caps, low conversion volume, ad-group bloat and change-history churn. All analysis runs client-side in the browser.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "featureList": [
     "Wasted spend detection",
@@ -58,7 +58,10 @@
     "Bid strategy check",
     "Budget-capped campaign detection",
     "Low conversion volume warning",
-    "Ad-group bloat check"
+    "Ad-group bloat check",
+    "Change-history churn analysis",
+    "UTM parameter validation",
+    "Conversion-tracking URL checks"
   ]
 }
 </script>
@@ -82,6 +85,11 @@
       "@type": "Question",
       "name": "What does Ad Spend Autopsy check?",
       "acceptedAnswer": { "@type": "Answer", "text": "Wasted spend on zero-conversion terms, broad-match exposure, Maximize-clicks bid strategies, budget-capped campaigns, low conversion volume, and bloated ad groups." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it check my UTM and conversion tracking?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste your final URLs or a tracking template into the UTM & tracking tab and it validates casing, delimiters, required parameters, source/medium logic, PII and conversion-breaking structure, then returns corrected URLs ready to paste back into Google Ads." }
     },
     {
       "@type": "Question",
@@ -165,7 +173,16 @@ h1{font-weight:800;font-size:34px;line-height:1.1;margin:0 0 14px;letter-spacing
   align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--muted)}
 .slot.on{color:var(--ink);border-color:var(--teal)}
 .slot.on .tick{background:var(--teal);border-color:var(--teal);color:#fff}
-.subtle-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}
+.subtle-actions{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;align-items:center}
+.ccy-pick{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.ccy-pick select{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;cursor:pointer}
+.read{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:14px;padding:18px 22px;margin:2px 0 6px;box-shadow:var(--shadow-sm)}
+.read-h{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-ink);margin:0 0 8px}
+.read p.rd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.finding.step{position:relative}
+.stepn{width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12.5px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;flex:none}
+.impact{margin-left:auto;font-size:12px;font-weight:600;color:var(--crit);background:var(--crit-soft);padding:3px 10px;border-radius:999px;white-space:nowrap}
 .link{background:none;border:none;color:var(--teal-ink);cursor:pointer;font:inherit;font-size:14px;padding:2px;
   text-decoration:underline;text-underline-offset:2px}
 .hint{color:var(--ink-2);font-size:13px;margin:16px auto 0;max-width:44em;line-height:1.5}
@@ -262,6 +279,81 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
 .nav-links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500}
 .nav-links a:hover{color:var(--ink)}
 @media (max-width:480px){.nav-links{gap:12px}.nav-links a{font-size:13px}}
+
+.nav-links .dd{position:relative}
+.nav-links .dd-t{display:inline-flex;align-items:center;gap:5px}
+.nav-links .dd-caret{font-size:10px;opacity:.65}
+.nav-links .dd-menu{position:absolute;right:0;top:100%;padding-top:10px;display:none;z-index:20}
+.nav-links .dd:hover .dd-menu,.nav-links .dd:focus-within .dd-menu{display:block}
+.nav-links .dd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:232px}
+.nav-links .dd-card a{display:block;padding:9px 12px;border-radius:8px;white-space:nowrap;font-size:14px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.nav-links .dd-card a:hover{background:var(--bg);color:var(--ink)}
+
+/* charts */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:18px 20px;margin:10px 0}
+.chart .ct{font-weight:600;font-size:14px;margin:0 0 2px}
+.chart .cs{color:var(--muted);font-size:12.5px;margin:0 0 14px;line-height:1.45}
+.hbars{display:flex;flex-direction:column;gap:9px}
+.hbar{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.hbar .lab{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .track{background:var(--bg);border:1px solid var(--line);border-radius:6px;height:12px;overflow:hidden}
+.hbar .fill{display:block;height:100%;background:var(--teal);border-radius:6px}
+.hbar .fill.crit{background:var(--crit)} .hbar .fill.warn{background:var(--warn)}
+.hbar .val{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;white-space:nowrap;font-size:12.5px}
+@media (max-width:480px){.hbar{grid-template-columns:90px 1fr auto}}
+.propbar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.propbar span{display:block;height:100%}
+.proplegend{display:flex;gap:16px;margin:10px 0 0;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.proplegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.cols{display:flex;align-items:flex-end;gap:5px;height:118px;margin:4px 0 0}
+.cols .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0}
+.cols .col .bar{width:100%;max-width:36px;background:var(--teal);border-radius:4px 4px 0 0;min-height:3px}
+.cols .col .cl{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* tabs */
+.tabs{display:flex;gap:4px;margin:26px 0 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{font-family:var(--font);font-weight:500;font-size:14px;border:none;background:none;color:var(--ink-2);padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--teal-ink);border-bottom-color:var(--teal);font-weight:600}
+.tabpanel{display:none}
+.tabpanel.on{display:block}
+.tabpanel .h-sec:first-child{margin-top:16px}
+#results{margin-top:26px}
+details .tblwrap table th,details .tblwrap table td{white-space:normal;vertical-align:top}
+details .tblwrap table th:first-child,details .tblwrap table td:first-child{min-width:0}
+details .tblwrap table{font-size:13px}
+details .tblwrap th,details .tblwrap td{padding:10px 12px}
+@media (max-width:620px){details .tblwrap table th:nth-child(4),details .tblwrap table td:nth-child(4){display:none}}
+/* UTM & tracking validator */
+#tracking .trk-intro{color:var(--ink-2);font-size:14.5px;margin:16px 0 4px;line-height:1.6}
+#tracking .trk-intro b{color:var(--ink);font-weight:500}
+#trk-in{width:100%;min-height:150px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px;line-height:1.5;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);
+  border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-sm);margin:14px 0 0}
+#trk-in:focus{outline:none;border-color:var(--teal)}
+#tracking .subtle-actions{justify-content:flex-start;align-items:center;gap:14px;margin-top:14px}
+.trk-hint{color:var(--muted);font-size:13.5px;text-align:center;padding:30px 20px;line-height:1.55}
+.trk-conv{font-size:13px;color:var(--ink-2);margin:14px 2px 0;line-height:1.5}.trk-conv b{color:var(--ink);font-weight:500}
+.trk-block{margin:24px 0 0}
+.trk-block .h-sec{margin:0 0 12px}
+.trk-tbl table{font-size:12.5px}
+.trk-tbl th,.trk-tbl td{text-align:left;white-space:normal;word-break:break-word;vertical-align:top;padding:10px 12px}
+.trk-tbl td:first-child,.trk-tbl th:first-child{min-width:0;text-align:center;width:34px;color:var(--muted)}
+.trk-tbl .u{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.45}
+.trk-tbl .iss{font-size:12.5px}.trk-tbl .iss li{margin:2px 0}
+.sev-crit{color:var(--crit);font-weight:600}.sev-warn{color:var(--warn);font-weight:600}.sev-info{color:var(--ink-2);font-weight:600}
+.trk-tbl th:nth-child(4),.trk-tbl td:nth-child(4){white-space:nowrap;word-break:normal}
+@media (max-width:620px){.trk-tbl th:nth-child(2),.trk-tbl td:nth-child(2),
+  .trk-tbl th:nth-child(4),.trk-tbl td:nth-child(4){display:none}}
+#trk-corrected{width:100%;min-height:110px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12px;line-height:1.5;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);
+  border-radius:12px;padding:14px 16px}
+#trk-corrected:focus{outline:none;border-color:var(--teal)}
+.trk-note{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 20%,transparent);border-radius:12px;
+  padding:14px 18px;margin:22px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.trk-note b{color:var(--ink);font-weight:500}.trk-note a{color:var(--teal-ink)}
+.taxo{list-style:none;padding:0;margin:0}
+.taxo li{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+.taxo li:last-child{border-bottom:none}.taxo code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -273,7 +365,14 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
   <div class="nav-links">
     <a href="/audit">Audit</a>
     <a href="/calculator">Calculator</a>
-    <a href="/how-smart-bidding-works">Guide</a>
+    <a href="/strategy/zenroot/">Strategy</a>
+    <div class="dd">
+      <a href="/how-smart-bidding-works" class="dd-t">Guide <span class="dd-caret">&#9662;</span></a>
+      <div class="dd-menu"><div class="dd-card">
+        <a href="/how-smart-bidding-works">How Smart Bidding works</a>
+        <a href="/google-ads-conversions-but-no-leads">Conversions but no leads</a>
+      </div></div>
+    </div>
   </div>
 </div></nav>
 
@@ -297,11 +396,13 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     <div class="slots">
       <span class="slot" id="slot-perf"><span class="tick"></span> Performance report</span>
       <span class="slot" id="slot-struct"><span class="tick"></span> Campaign bulksheet</span>
+      <span class="slot" id="slot-chg"><span class="tick"></span> Change history</span>
     </div>
-    <p class="hint">Works best with a <b>Search Terms</b> or <b>Keyword</b> report (include Cost &amp; Conversions), or a <b>campaign bulksheet</b> with Match type or Bid strategy. Exact steps are in "How to export" below.</p>
+    <p class="hint">Works best with a <b>Search Terms</b> or <b>Keyword</b> report (include Cost &amp; Conversions), a <b>campaign bulksheet</b> with Match type or Bid strategy, or a <b>change-history export</b>. Exact steps are in "How to export" below.</p>
     <div class="subtle-actions">
       <button class="link" id="sboth" type="button">See a stitched example</button>
       <button class="link" id="sreset" type="button">Clear</button>
+      <label class="ccy-pick">Currency <select id="ccy" aria-label="Currency"><option value="$">$ USD</option><option value="₹">₹ INR</option><option value="£">£ GBP</option><option value="€">€ EUR</option><option value="A$">A$ AUD</option></select></label>
     </div>
     <p class="disc"><span class="dot"></span> Your files are never uploaded or sent anywhere.</p>
   </div>
@@ -323,6 +424,8 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
         <tr><td>Budget-capped campaigns</td><td>Search lost IS (budget)</td><td>Losing ≥10% impression share to budget</td><td>Dedupe to campaigns, take the max lost %; show daily budget when a bulksheet is loaded</td></tr>
         <tr><td>Low conversion volume</td><td>Conversions</td><td>Fewer than 30 total in the file</td><td>Sum of conversions; below the learning-phase floor</td></tr>
         <tr><td>Ad-group bloat</td><td>Ad group, Keyword, Match type</td><td>Any ad group with 20+ keywords</td><td>Group keyword rows by campaign ▸ ad group and count</td></tr>
+        <tr><td>Change velocity</td><td>Date, Change type (+ User)</td><td>Frequent budget/bidding edits</td><td>Bucket changes by week and type; flag churn that resets Smart Bidding's learning</td></tr>
+        <tr><td>UTM &amp; conversion tracking</td><td>Final URLs / tracking template (paste in the UTM tab)</td><td>Bad casing, spaces, wrong source/medium, missing params, PII, # fragments, duplicates</td><td>Parse each URL's parameters against a strict taxonomy; log every change with a reason and output corrected URLs</td></tr>
       </tbody>
     </table></div>
     <p style="color:var(--muted);font-size:13px;margin:0 0 16px">Thresholds are deliberate rules of thumb for a fast read, not Google-official limits. Everything is computed from the rows in your file — nothing is estimated or fetched.</p>
@@ -335,6 +438,7 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
       <li><b>Keyword report:</b> <b>Campaigns</b> icon → <b>Audiences, keywords and content</b> → <b>Search keywords</b> → download icon → <b>.csv</b>. Match type is included by default; add <b>Search lost IS (budget)</b> from the columns tool if you want the budget-cap check.</li>
       <li><b>Campaign report:</b> <b>Campaigns</b> icon → <b>Campaigns</b> → download icon → <b>.csv</b>. Make sure the Cost and Conversions columns are showing before you download.</li>
       <li><b>Bulksheet (structure):</b> in <b>Google Ads Editor</b>, open the <b>Account</b> menu → <b>Export</b>, choose <b>whole account</b> (or selected campaigns), and export to CSV. In Editor <b>Settings</b>, turn on "Include original columns in CSV/ZIP exports" to keep performance data.</li>
+      <li><b>Change history:</b> <b>Tools</b> &rarr; <b>Change history</b>, set a date range, then the <b>download icon</b> &rarr; <b>.csv</b>. Keep the Date, User and change-type columns.</li>
     </ol>
     <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px">Paths follow the current Google Ads interface. If something's moved, search "download search terms report" in Google Ads Help.</p>
   </details>
@@ -343,8 +447,27 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
   <div id="results">
     <div id="summary"></div>
     <div id="statbar"></div>
-    <div id="findings"><p class="empty">Load a file above to run the autopsy.</p></div>
-    <div id="tables"></div>
+    <div class="tabs" id="tabbar">
+      <button class="tab on" type="button" data-tab="findings">Findings</button>
+      <button class="tab" type="button" data-tab="charts">Charts</button>
+      <button class="tab" type="button" data-tab="tables">Data</button>
+      <button class="tab" type="button" data-tab="tracking">UTM &amp; tracking</button>
+    </div>
+    <div class="tabpanel on" data-panel="findings"><div id="findings"><p class="empty">Load a file above to run the autopsy.</p></div></div>
+    <div class="tabpanel" data-panel="charts"><div id="charts"></div></div>
+    <div class="tabpanel" data-panel="tables"><div id="tables"></div></div>
+    <div class="tabpanel" data-panel="tracking"><div id="tracking">
+      <p class="trk-intro">Paste your campaign <b>final URLs</b>, a <b>tracking template</b>, or a bulksheet with a URL column — one per line, or CSV. This checks every UTM and conversion-tracking link against a strict taxonomy, flags what's broken, and hands back corrected URLs ready to paste into Google Ads. <b>Nothing leaves your browser.</b></p>
+      <textarea id="trk-in" spellcheck="false" placeholder="https://example.com/lp?utm_source=Facebook&utm_medium=cpc&utm_campaign=Summer Sale
+https://example.com/lp?utm_source=google&utm_medium=cpc&utm_campaign=summer-sale&utm_term=plumber
+..."></textarea>
+      <div class="subtle-actions">
+        <button class="btn" id="trk-run" type="button">Validate tracking</button>
+        <button class="link" id="trk-sample" type="button">Load example</button>
+        <button class="link" id="trk-clear" type="button">Clear</button>
+      </div>
+      <div id="trk-out"><p class="trk-hint">Paste your links above and hit <b>Validate tracking</b> — or load an example to see how it reads a messy bulksheet.</p></div>
+    </div></div>
   </div>
 
   <section class="cta">
@@ -361,6 +484,21 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     <p>Because everything runs <b>client-side</b>, your account data never touches a server — making it safe to run on real client accounts. Use it as a fast directional self-check before a deeper review, then book a teardown if you want prioritised, business-specific fixes.</p>
   </section>
 
+<style>
+.asa-strategy{max-width:760px;margin:0 auto 44px;padding:0 20px}
+.asa-strategy .asa-in{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 22%,transparent);border-radius:18px;padding:30px 28px;text-align:center}
+.asa-strategy h2{font-weight:800;font-size:23px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink);text-align:center}
+.asa-strategy p{color:var(--ink-2);max-width:48em;margin:0 auto 16px;font-size:15px}
+.asa-strategy a.go{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;font-size:15px;padding:12px 26px;border-radius:11px;box-shadow:var(--shadow-sm)}
+.asa-strategy a.go:hover{filter:brightness(1.04)}
+</style>
+<section class="asa-strategy" aria-label="Growth strategy">
+  <div class="asa-in">
+    <h2>Growth strategy, worked through</h2>
+    <p>See how we plan a brand's growth end to end: research, the numbers, step-by-step platform setup and ready-to-use templates.</p>
+    <a class="go" href="/strategy/zenroot/">View the ZenRoot strategy</a>
+  </div>
+</section>
   <footer>Directional self-check, not a replacement for a full account review. Menu paths reflect Google Ads in 2026 and may change.</footer>
 </main>
 
@@ -380,7 +518,8 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     return rows;
   }
   var fmtN=new Intl.NumberFormat("en-US");
-  function money(n){return (n<0?"-":"")+"$"+fmtN.format(Math.round(Math.abs(n)));}
+  var CCY="$"; try{var _cc=localStorage.getItem("asa_ccy"); if(_cc)CCY=_cc;}catch(e){}
+  function money(n){return (n<0?"-":"")+CCY+fmtN.format(Math.round(Math.abs(n)));}
   function pct(n){return (Math.round(n*10)/10)+"%";}
   function num(v){ if(v==null)return 0; var s=(""+v).replace(/[^0-9.\-]/g,""); if(s===""||s==="-")return 0; var f=parseFloat(s); return isNaN(f)?0:f; }
   function esc(s){return (""+s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -402,55 +541,132 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
       keyword:findKey(headers,["search keyword","keyword"]),term:findKey(headers,["search term","search terms"]),
       match:findKey(headers,["match type","keyword match type","criterion type"]),
       cost:findKey(headers,["cost","spend"]),clicks:findKey(headers,["clicks"]),conv:findKey(headers,["conversions","conv."]),
+      value:findKey(headers,["conv. value","conversions value","all conv. value","total conv. value","conv value","conversion value"]),
+      convaction:findKey(headers,["conversion action","conversion name","conversion action name"]),
+      tcpa:findKey(headers,["target cpa","campaign target cpa","tcpa"]),
+      troas:findKey(headers,["target roas","campaign target roas","troas"]),
       lostbudget:findKey(headers,["search lost is (budget)","search lost impr. share (budget)","search lost is(budget)"]),
       budget:findKey(headers,["campaign daily budget","daily budget","budget"]),
-      bidstrategy:findKey(headers,["bid strategy type","campaign bid strategy type","bid strategy"])};
-    var out={perf:null,struct:null};
-    if(K.cost&&K.conv) out.perf=performance(K,rows,cell);
-    if(K.match||K.budget||K.bidstrategy) out.struct=structure(K,rows,cell);
-    if(!out.perf&&!out.struct) throw new Error("Couldn't recognise this file. A performance report needs Cost + Conversions; a bulksheet needs Match type, Bid strategy or Campaign budget.");
+      bidstrategy:findKey(headers,["bid strategy type","campaign bid strategy type","bid strategy"]),
+      date:findKey(headers,["date and time","date time","date","time","change date"]),
+      user:findKey(headers,["user","modified by","changed by","user email"]),
+      chgtype:findKey(headers,["change type","type of change","changed attribute","resource type","category","field"]),
+      chgdesc:findKey(headers,["changes","change detail","change description","description","action"])};
+    var out={perf:null,struct:null,chg:null};
+    var isChg=K.date&&(K.user||K.chgtype||K.chgdesc)&&!(K.cost&&K.conv);
+    if(isChg){ out.chg=changeHistory(K,rows,cell); }
+    else {
+      if(K.cost&&K.conv) out.perf=performance(K,rows,cell);
+      if(K.match||K.budget||K.bidstrategy) out.struct=structure(K,rows,cell);
+    }
+    if(!out.perf&&!out.struct&&!out.chg) throw new Error("Couldn't recognise this file. Use a performance report (Cost + Conversions), a bulksheet (Match type / Bid strategy / Budget), or a change-history export (Date + User/Change type).");
     return out;
   }
   function performance(K,rows,cell){
     var label=K.term?"search term":(K.keyword?"keyword":(K.campaign?"campaign":"row")), nameKey=K.term||K.keyword||K.campaign;
     var items=rows.map(function(r){return {name:(nameKey?(""+cell(r,nameKey)).trim():"")||"(unnamed)",
       campaign:K.campaign?(""+cell(r,K.campaign)).trim():"",cost:num(cell(r,K.cost)),clicks:num(cell(r,K.clicks)),
-      conv:num(cell(r,K.conv)),match:K.match?(""+cell(r,K.match)).trim():"",lost:K.lostbudget?num(cell(r,K.lostbudget)):null};
+      conv:num(cell(r,K.conv)),value:K.value?num(cell(r,K.value)):0,action:K.convaction?(""+cell(r,K.convaction)).trim():"",
+      match:K.match?(""+cell(r,K.match)).trim():"",lost:K.lostbudget?num(cell(r,K.lostbudget)):null};
     }).filter(function(x){return x.cost>0||x.clicks>0||x.conv>0;});
     if(!items.length) throw new Error("No spend rows found in that performance file.");
-    var totalCost=0,totalConv=0; items.forEach(function(x){totalCost+=x.cost;totalConv+=x.conv;});
+    var totalCost=0,totalConv=0,totalValue=0,actions={}; items.forEach(function(x){totalCost+=x.cost;totalConv+=x.conv;totalValue+=x.value;if(x.action)actions[x.action.toLowerCase()]=true;});
     var zero=items.filter(function(x){return x.cost>0&&x.conv===0;}), wasted=zero.reduce(function(s,x){return s+x.cost;},0);
     var broad=items.filter(function(x){return /broad/i.test(x.match);}), nonBroad=items.filter(function(x){return x.match&&!/broad/i.test(x.match);});
     function sum(a,f){return a.reduce(function(s,x){return s+x[f];},0);}
     var campPerf={}; if(K.campaign) items.forEach(function(x){ if(!x.campaign)return;
       campPerf[x.campaign]=campPerf[x.campaign]||{cost:0,conv:0,lost:0}; campPerf[x.campaign].cost+=x.cost;
       campPerf[x.campaign].conv+=x.conv; if(x.lost!=null)campPerf[x.campaign].lost=Math.max(campPerf[x.campaign].lost,x.lost); });
-    return {label:label,items:items,totalCost:totalCost,totalConv:totalConv,zero:zero,wasted:wasted,
+    return {label:label,items:items,totalCost:totalCost,totalConv:totalConv,totalValue:totalValue,
+      roas:totalCost>0&&totalValue>0?totalValue/totalCost:null,hasValue:!!K.value&&totalValue>0,actions:Object.keys(actions),
+      zero:zero,wasted:wasted,
       wastedPct:totalCost>0?wasted/totalCost*100:0,cpa:totalConv>0?totalCost/totalConv:null,hasMatch:!!K.match,
       broadCost:sum(broad,"cost"),broadConv:sum(broad,"conv"),nbCost:sum(nonBroad,"cost"),nbConv:sum(nonBroad,"conv"),
       hasLost:!!K.lostbudget,capped:items.filter(function(x){return x.lost!=null&&x.lost>=10;}),campPerf:campPerf};
   }
   function structure(K,rows,cell){
-    var campaigns={},budgets={},strategies={},groups={},kwTotal=0,broad=0,phrase=0,exact=0;
+    var campaigns={},budgets={},strategies={},groups={},kwTotal=0,broad=0,phrase=0,exact=0,tcpa=null,troas=null,stratTxt="";
     rows.forEach(function(r){ var camp=K.campaign?(""+cell(r,K.campaign)).trim():""; if(camp)campaigns[camp]=true;
       if(K.budget){var b=num(cell(r,K.budget)); if(b>0&&camp&&budgets[camp]==null)budgets[camp]=b;}
-      if(K.bidstrategy){var s=(""+cell(r,K.bidstrategy)).trim(); if(s&&camp&&!strategies[camp])strategies[camp]=s;}
+      if(K.tcpa){var tc=num(cell(r,K.tcpa)); if(tc>0&&tcpa==null)tcpa=tc;}
+      if(K.troas){var tr=num(cell(r,K.troas)); if(tr>0&&troas==null)troas=tr;}
+      if(K.bidstrategy){var s=(""+cell(r,K.bidstrategy)).trim(); if(s){stratTxt+=" "+s.toLowerCase(); if(camp&&!strategies[camp])strategies[camp]=s;}}
       var kw=K.keyword?(""+cell(r,K.keyword)).trim():"", mt=K.match?(""+cell(r,K.match)).trim():"";
       if(kw&&mt){ kwTotal++; if(/broad/i.test(mt))broad++;else if(/phrase/i.test(mt))phrase++;else if(/exact/i.test(mt))exact++;
         if(K.adgroup){var ag=camp+" ▸ "+(""+cell(r,K.adgroup)).trim(); groups[ag]=(groups[ag]||0)+1;} } });
     return {campaigns:Object.keys(campaigns),budgets:budgets,strategies:strategies,kwTotal:kwTotal,broad:broad,phrase:phrase,exact:exact,
       broadPct:kwTotal>0?broad/kwTotal*100:0,maxclicks:Object.keys(strategies).filter(function(c){return /max.*click/i.test(strategies[c]);}),
       groups:groups,bloated:Object.keys(groups).filter(function(g){return groups[g]>20;}).sort(function(a,b){return groups[b]-groups[a];}),
+      tcpa:tcpa,troas:troas,hasTargetCPA:(tcpa!=null||/target cpa/.test(stratTxt)),hasTargetROAS:(troas!=null||/target roas/.test(stratTxt)),
       hasBudget:!!K.budget,hasStrategy:!!K.bidstrategy,hasMatch:!!K.match};
   }
 
-  var PERF=null,STRUCT=null;
+  function parseDate(s){ s=(""+s).trim(); if(!s)return null;
+    var m=s.match(/(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if(m){ return new Date(+m[1],+m[2]-1,+m[3]); }
+    var t=Date.parse(s); if(!isNaN(t)){ var d=new Date(t); return new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+    return null; }
+  function bucketType(s){ s=(""+s).toLowerCase();
+    if(/budget/.test(s))return "Budget";
+    if(/bid|tcpa|troas|roas|strateg/.test(s))return "Bidding";
+    if(/negative/.test(s))return "Negative kw";
+    if(/keyword/.test(s))return "Keyword";
+    if(/status|pause|enabl|remov|delet/.test(s))return "Status";
+    if(/\bad\b|ads|rsa|headline|descriptio|asset|creativ/.test(s))return "Ad / asset";
+    if(/target|location|audience|device|schedul|geo/.test(s))return "Targeting";
+    return "Other"; }
+  function changeHistory(K,rows,cell){
+    var items=rows.map(function(r){
+      var d=parseDate(cell(r,K.date));
+      var blob=(K.chgtype?(""+cell(r,K.chgtype)):"")+" "+(K.chgdesc?(""+cell(r,K.chgdesc)):"");
+      return {date:d,camp:K.campaign?(""+cell(r,K.campaign)).trim():"",user:K.user?(""+cell(r,K.user)).trim():"",type:bucketType(blob)};
+    }).filter(function(x){return x.date||x.type;});
+    if(!items.length) throw new Error("No change rows found in that file.");
+    var dated=items.filter(function(x){return x.date;});
+    var times=dated.map(function(x){return x.date.getTime();});
+    var minT=times.length?Math.min.apply(null,times):null, maxT=times.length?Math.max.apply(null,times):null;
+    var types={},users={};
+    items.forEach(function(x){ types[x.type]=(types[x.type]||0)+1; if(x.user)users[x.user]=(users[x.user]||0)+1; });
+    var weeks=[];
+    if(minT!=null){ var wk=7*864e5, n=Math.floor((maxT-minT)/wk)+1; if(n>16)n=16;
+      for(var i=0;i<n;i++){ var a=minT+i*wk, b=a+wk;
+        var c=dated.filter(function(x){ var t=x.date.getTime(); return t>=a&&t<b; }).length;
+        var ds=new Date(a); weeks.push({label:(ds.getMonth()+1)+"/"+ds.getDate(),count:c}); } }
+    var highImpact=(types["Budget"]||0)+(types["Bidding"]||0);
+    var spanDays=minT!=null?Math.round((maxT-minT)/864e5)+1:null;
+    var recent=dated.slice().sort(function(a,b){return b.date-a.date;}).slice(0,10);
+    return {total:items.length,types:types,users:users,weeks:weeks,highImpact:highImpact,
+      spanDays:spanDays,recent:recent,perWeek:(weeks.length?items.length/weeks.length:items.length)};
+  }
+  function barsHTML(title,sub,items,fmtv){
+    if(!items||!items.length)return "";
+    var max=0; items.forEach(function(x){ if(x.val>max)max=x.val; }); if(max<=0)max=1;
+    return '<div class="chart"><p class="ct">'+esc(title)+'</p>'+(sub?'<p class="cs">'+esc(sub)+'</p>':'')+
+      '<div class="hbars">'+items.map(function(x){ var w=Math.max(2,Math.round(x.val/max*100));
+        return '<div class="hbar"><span class="lab" title="'+esc(x.lab)+'">'+esc(x.lab)+'</span><span class="track"><span class="fill'+(x.cls?" "+x.cls:"")+'" style="width:'+w+'%"></span></span><span class="val">'+(fmtv?fmtv(x.val):x.val)+'</span></div>';
+      }).join("")+'</div></div>';
+  }
+  function propHTML(title,parts){
+    var tot=0; parts.forEach(function(p){ tot+=p.value; }); if(tot<=0)return "";
+    var seg=parts.map(function(p){ return '<span style="width:'+(p.value/tot*100)+'%;background:'+p.color+'"></span>'; }).join("");
+    var leg=parts.map(function(p){ return '<span><i style="background:'+p.color+'"></i>'+esc(p.label)+' &mdash; '+Math.round(p.value/tot*100)+'%</span>'; }).join("");
+    return '<div class="chart"><p class="ct">'+esc(title)+'</p><div class="propbar">'+seg+'</div><div class="proplegend">'+leg+'</div></div>';
+  }
+  function colsHTML(title,sub,cols){
+    if(!cols||!cols.length)return "";
+    var max=0; cols.forEach(function(c){ if(c.count>max)max=c.count; }); if(max<=0)max=1;
+    return '<div class="chart"><p class="ct">'+esc(title)+'</p>'+(sub?'<p class="cs">'+esc(sub)+'</p>':'')+
+      '<div class="cols">'+cols.map(function(c){ var h=Math.max(3,Math.round(c.count/max*94));
+        return '<div class="col" title="'+esc(c.label)+': '+c.count+'"><span class="bar" style="height:'+h+'px"></span><span class="cl">'+esc(c.label)+'</span></div>';
+      }).join("")+'</div></div>';
+  }
+  var PERF=null,STRUCT=null,CHG=null;
   function setSlot(id,on){ var el=document.getElementById(id); el.classList.toggle("on",on); el.querySelector(".tick").textContent=on?"✓":""; }
 
   function buildFindings(){
     var F=[];
     if(PERF){ if(PERF.wasted>0){ var sv=PERF.wastedPct>=30?"crit":(PERF.wastedPct>=15?"warn":"ok");
-        F.push({sev:sv,sevl:sv==="ok"?"Minor":(sv==="warn"?"Warning":"Critical"),
+        F.push({sev:sv,sevl:sv==="ok"?"Minor":(sv==="warn"?"Warning":"Critical"),impact:PERF.wasted,
           t:pct(PERF.wastedPct)+" of spend went to "+PERF.label+"s with zero conversions",
           p:money(PERF.wasted)+" across "+PERF.zero.length+" "+PERF.label+"s produced no tracked conversion.",
           fix:PERF.label==="search term"?"<b>Add the junk as negative keywords.</b> If new junk appears daily, it's a match-type problem — tighten to phrase/exact.":"<b>Pause or rework the "+PERF.label+"s spending with no return</b> and read your Search Terms report to see what they match."});
@@ -458,7 +674,8 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     var bf=broadFinding(); if(bf)F.push(bf);
     if(STRUCT&&STRUCT.hasStrategy&&STRUCT.maxclicks.length){
       var ann=STRUCT.maxclicks.map(function(c){ if(PERF&&PERF.campPerf[c]){var cp=PERF.campPerf[c]; return esc(c)+" ("+money(cp.cost)+", "+fmtN.format(Math.round(cp.conv))+" conv)";} return esc(c);});
-      F.push({sev:"warn",sevl:"Warning",stitch:PERF&&STRUCT.maxclicks.some(function(c){return PERF.campPerf[c];}),
+      var mcCost=PERF?STRUCT.maxclicks.reduce(function(s,c){return s+(PERF.campPerf[c]?PERF.campPerf[c].cost:0);},0):0;
+      F.push({sev:"warn",sevl:"Warning",impact:mcCost,stitch:PERF&&STRUCT.maxclicks.some(function(c){return PERF.campPerf[c];}),
         t:STRUCT.maxclicks.length+" campaign"+(STRUCT.maxclicks.length>1?"s":"")+" on Maximize clicks",
         p:"Maximize clicks buys the cheapest clicks, not outcomes: "+ann.slice(0,3).join(", ")+(ann.length>3?"…":"")+".",
         fix:"<b>Only right before you have conversion data.</b> Once conversions are tracked, switch to a conversion-based strategy."}); }
@@ -476,6 +693,19 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
       t:STRUCT.bloated.length+" ad group"+(STRUCT.bloated.length>1?"s":"")+" with 20+ keywords",
       p:"Over-stuffed ad groups can't match one tight message to the search. Worst: "+esc(STRUCT.bloated[0])+" ("+STRUCT.groups[STRUCT.bloated[0]]+").",
       fix:"<b>Split into tighter themes</b> — fewer keywords per group, each with ad copy that mirrors the search."}); }
+    if(CHG){
+      var perWk=CHG.perWeek||0;
+      if(CHG.highImpact>=6||perWk>=12){
+        F.push({sev:"warn",sevl:"Warning",
+          t:CHG.highImpact+" budget/bid-strategy change"+(CHG.highImpact===1?"":"s")+" in this window",
+          p:(perWk>=12?("About "+Math.round(perWk)+" changes a week. "):"")+"Every budget or bid-strategy change can push Smart Bidding back into the learning phase, where results swing and cost per conversion climbs.",
+          fix:"<b>Batch changes, then leave 1–2 weeks</b> for bidding to re-stabilise before judging results. See <a href=\"/how-smart-bidding-works\">how Smart Bidding works</a>."});
+      } else {
+        F.push({sev:"ok",sevl:"Note",t:fmtN.format(CHG.total)+" account changes logged",
+          p:"Change volume looks measured"+(CHG.spanDays?(" over ~"+Math.max(1,Math.round(CHG.spanDays/7))+" weeks"):"")+". Steady accounts give automated bidding room to learn.",
+          fix:"Keep high-impact edits (budget, bidding) batched so the algorithm isn't constantly re-learning."});
+      }
+    }
     var order={crit:0,warn:1,ok:2};
     return F.filter(Boolean).sort(function(x,y){return order[x.sev]-order[y.sev];});
   }
@@ -486,7 +716,7 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     var bCpa=pHas&&PERF.broadConv>0?PERF.broadCost/PERF.broadConv:null, nCpa=pHas&&PERF.nbConv>0?PERF.nbCost/PERF.nbConv:null;
     var worse=(bCpa!=null&&nCpa!=null&&bCpa>nCpa*1.3), share=pHas&&PERF.totalCost>0?PERF.broadCost/PERF.totalCost*100:0;
     if(sHas&&pHas){ var sev=STRUCT.broadPct>=50||worse?"crit":"warn";
-      return {sev:sev,sevl:sev==="crit"?"Critical":"Warning",stitch:true,
+      return {sev:sev,sevl:sev==="crit"?"Critical":"Warning",stitch:true,impact:PERF.broadCost,
         t:pct(STRUCT.broadPct)+" of keywords are broad match, and broad spend "+(worse?"converts worse":"runs at "+pct(share)+" of cost"),
         p:fmtN.format(STRUCT.broad)+" of "+fmtN.format(STRUCT.kwTotal)+" keywords are broad. Broad CPA "+(bCpa==null?"(no conversions)":money(bCpa))+" vs "+(nCpa==null?"n/a":money(nCpa))+" on phrase/exact."+(worse?" It's not just exposure — it's costing more per conversion.":""),
         fix:"<b>Tighten to phrase/exact around real buyer terms</b>, and keep broad only where the data shows it converts."}; }
@@ -495,18 +725,84 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
         t:pct(STRUCT.broadPct)+" of your keywords are broad match",
         p:fmtN.format(STRUCT.broad)+" broad, "+fmtN.format(STRUCT.phrase)+" phrase, "+fmtN.format(STRUCT.exact)+" exact. No negative list fully contains broad.",
         fix:STRUCT.broadPct>=25?"<b>Tighten to phrase/exact.</b> If you add negatives daily and they never stop, this is why. Load a performance report too to see what it costs.":"<b>Keep broad on a short leash.</b>"}; }
-    return {sev:worse?"warn":(share>50?"warn":"ok"),sevl:worse?"Warning":(share>50?"Warning":"Note"),
+    return {sev:worse?"warn":(share>50?"warn":"ok"),sevl:worse?"Warning":(share>50?"Warning":"Note"),impact:PERF.broadCost,
       t:pct(share)+" of spend is on broad match"+(worse?" — converting worse":""),
       p:"Broad CPA "+(bCpa==null?"(no conversions)":money(bCpa))+" vs "+(nCpa==null?"n/a":money(nCpa))+" on phrase/exact."+(worse?" Broad costs more per conversion.":""),
       fix:worse?"<b>Shift budget to phrase/exact</b>; keep broad only where it proves it converts. Load a bulksheet to see how many keywords are broad.":"<b>Judge broad on CPA, not CPC.</b>"};
   }
 
+  function activeTab(name){
+    Array.prototype.forEach.call(document.querySelectorAll("#results .tab"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===name);});
+    Array.prototype.forEach.call(document.querySelectorAll("#results .tabpanel"),function(pn){pn.classList.toggle("on",pn.getAttribute("data-panel")===name);});
+  }
+  function refreshTabs(){
+    var bar=document.getElementById("tabbar");
+    bar.style.display="flex";
+    var firstVisible=null;
+    ["findings","charts","tables"].forEach(function(name){
+      var cont=document.getElementById(name);
+      var empty=!cont||!cont.innerHTML.trim()||(name==="findings"&&/class="empty"/.test(cont.innerHTML));
+      var btn=document.querySelector('#results .tab[data-tab="'+name+'"]');
+      btn.style.display=empty?"none":"";
+      if(!empty&&!firstVisible)firstVisible=name;
+    });
+    var trk=document.querySelector('#results .tab[data-tab="tracking"]');
+    if(trk)trk.style.display=""; // UTM validator is paste-based: always available
+    var current=null;
+    Array.prototype.forEach.call(document.querySelectorAll('#results .tab'),function(b){
+      if(b.style.display!=="none"&&b.classList.contains("on"))current=b.getAttribute("data-tab");
+    });
+    if(!current) activeTab(firstVisible||"tracking");
+  }
+  function accountProfile(){
+    var p={goal:"leads",goalKpi:"CPA",maturity:"growing",skill:"intermediate",
+      spend:null,conv:null,camps:null,currentCPA:null,currentROAS:null,targetCPA:null,targetROAS:null,recoverable:0};
+    var ecom=(PERF&&PERF.hasValue)||(STRUCT&&STRUCT.hasTargetROAS);
+    var calls=PERF&&PERF.actions&&PERF.actions.some(function(a){return /call|phone/.test(a);});
+    p.goal=ecom?"sales":(calls?"calls":"leads"); p.goalKpi=ecom?"ROAS":"CPA";
+    if(PERF){ p.spend=PERF.totalCost; p.conv=PERF.totalConv; p.currentCPA=PERF.cpa; p.currentROAS=PERF.roas; p.recoverable=PERF.wasted; }
+    if(STRUCT){ p.camps=STRUCT.campaigns.length; p.targetCPA=STRUCT.tcpa; p.targetROAS=STRUCT.troas; }
+    var mature=(STRUCT&&(STRUCT.campaigns.length>=8||STRUCT.kwTotal>=200))||(PERF&&PERF.totalConv>=300);
+    var fresh=(PERF&&PERF.totalConv<30)||(STRUCT&&STRUCT.campaigns.length<=2)||(CHG&&CHG.spanDays&&CHG.spanDays<21);
+    p.maturity=mature?"mature":(fresh?"new":"growing");
+    var beg=0; if(STRUCT){ if(STRUCT.broadPct>=50)beg++; if(STRUCT.bloated.length)beg++; if(STRUCT.maxclicks.length)beg++; } if(PERF&&PERF.wastedPct>=30)beg++;
+    var adv=0; if(STRUCT&&STRUCT.hasTargetCPA)adv++; if(STRUCT&&STRUCT.broadPct<25&&STRUCT.kwTotal)adv++; if(PERF&&PERF.hasValue)adv++;
+    p.skill=beg>=2?"beginner":(adv>=2?"advanced":"intermediate");
+    return p;
+  }
+  function narrative(p){
+    var s=[];
+    var goalWord=p.goal==="sales"?"an e-commerce / sales":(p.goal==="calls"?"a calls-driven":"a lead-gen");
+    var bits=[]; if(p.spend!=null)bits.push("spending "+money(p.spend)+(CHG&&CHG.spanDays?" over ~"+Math.max(1,Math.round(CHG.spanDays/7))+" weeks":""));
+    if(p.camps!=null)bits.push("across "+p.camps+" campaign"+(p.camps===1?"":"s"));
+    var mat=p.maturity==="new"?", still early":(p.maturity==="mature"?", a mature account":"");
+    s.push("This reads like "+goalWord+" account"+(bits.length?" "+bits.join(" "):"")+mat+".");
+    if(PERF&&PERF.wasted>0){ s.push("About "+money(PERF.wasted)+" ("+pct(PERF.wastedPct)+") is going to "+PERF.label+"s that never convert — the clearest money you can recover."); }
+    else if(STRUCT&&STRUCT.broadPct>=25){ s.push(pct(STRUCT.broadPct)+" of your keywords are broad match — that's where budget usually leaks to the wrong searches."); }
+    if(p.goalKpi==="CPA"&&p.currentCPA!=null){ if(p.targetCPA){ s.push("Cost per conversion is "+money(p.currentCPA)+" against your "+money(p.targetCPA)+" target — "+(p.currentCPA>p.targetCPA?"over target, so bidding is overpaying per result":"inside target, so protect what's working")+"."); }
+      else { s.push("Blended cost per conversion is "+money(p.currentCPA)+"; the gap between your best and worst campaigns is the next win."); } }
+    else if(p.goalKpi==="ROAS"&&p.currentROAS!=null){ s.push("Return on ad spend is "+(Math.round(p.currentROAS*100)/100)+"×"+(p.targetROAS?" against a "+p.targetROAS+"× target":" — judge each campaign against that, not clicks")+"."); }
+    if(CHG&&((CHG.perWeek||0)>=12||CHG.highImpact>=6)){ s.push("Bidding is being changed often ("+fmtN.format(CHG.highImpact)+" high-impact edits), which keeps resetting the learning phase."); }
+    s.push(p.maturity==="new"?"At this stage, getting the basics clean beats chasing tactics — work the list top-down.":"The order of operations matters more than any single tweak — start at the top.");
+    return s.join(" ");
+  }
+  function renderPlan(F){
+    var ord={crit:0,warn:1,ok:2};
+    var wi=F.map(function(f,i){return {f:f,i:i,imp:f.impact||0};});
+    wi.sort(function(a,b){ if((b.imp>0||a.imp>0)&&b.imp!==a.imp)return b.imp-a.imp; if(ord[a.f.sev]!==ord[b.f.sev])return ord[a.f.sev]-ord[b.f.sev]; return a.i-b.i; });
+    return wi.map(function(o,n){ var f=o.f;
+      return '<div class="finding step"><div class="f-head"><span class="stepn">'+(n+1)+'</span><span class="sdot '+f.sev+'"></span><span class="slabel '+f.sev+'">'+f.sevl+'</span>'+
+        (o.imp>0?'<span class="impact">'+money(o.imp)+' at stake</span>':'')+(f.stitch?'<span class="stitchtag">Stitched</span>':'')+
+        '</div><h3>'+f.t+'</h3><p>'+f.p+'</p><p class="fix"><span class="tag">Fix</span>'+f.fix+'</p></div>';
+    }).join("");
+  }
   function render(){
-    setSlot("slot-perf",!!PERF); setSlot("slot-struct",!!STRUCT);
+    setSlot("slot-perf",!!PERF); setSlot("slot-struct",!!STRUCT); setSlot("slot-chg",!!CHG);
     var sum=document.getElementById("summary"), sb=document.getElementById("statbar"),
-        fd=document.getElementById("findings"), tb=document.getElementById("tables");
-    if(!PERF&&!STRUCT){ sum.innerHTML=""; sb.innerHTML=""; tb.innerHTML="";
-      fd.innerHTML='<p class="empty">Load a file above to run the autopsy.</p>'; return; }
+        fd=document.getElementById("findings"), tb=document.getElementById("tables"),
+        ch=document.getElementById("charts");
+    if(!PERF&&!STRUCT&&!CHG){ sum.innerHTML=""; sb.innerHTML=""; tb.innerHTML=""; ch.innerHTML="";
+      fd.innerHTML='<p class="empty">Load a file above to run the autopsy.</p>'; refreshTabs(); return; }
 
     var F=buildFindings();
     var nCrit=F.filter(function(f){return f.sev==="crit";}).length, nWarn=F.filter(function(f){return f.sev==="warn";}).length;
@@ -514,7 +810,8 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     // summary
     var big,label,sub;
     if(PERF){ big=money(PERF.wasted); label="Estimated wasted spend"; sub=pct(PERF.wastedPct)+" of "+money(PERF.totalCost)+" total"; }
-    else { big=pct(STRUCT.broadPct); label="Keywords on broad match"; sub=fmtN.format(STRUCT.broad)+" of "+fmtN.format(STRUCT.kwTotal)+" keywords"; }
+    else if(STRUCT){ big=pct(STRUCT.broadPct); label="Keywords on broad match"; sub=fmtN.format(STRUCT.broad)+" of "+fmtN.format(STRUCT.kwTotal)+" keywords"; }
+    else { big=fmtN.format(CHG.total); label="Account changes logged"; sub=(CHG.spanDays?("over ~"+Math.max(1,Math.round(CHG.spanDays/7))+" weeks"):"in this export"); }
     var pills="";
     if(nCrit)pills+='<span class="ipill crit"><span class="d"></span>'+nCrit+" critical</span>";
     if(nWarn)pills+='<span class="ipill warn"><span class="d"></span>'+nWarn+" warning"+(nWarn>1?"s":"")+"</span>";
@@ -526,14 +823,34 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     if(PERF){ S.push(['Spend',money(PERF.totalCost)]); S.push(['Conversions',fmtN.format(Math.round(PERF.totalConv*10)/10)]); S.push(['Cost / conv.',PERF.cpa==null?"—":money(PERF.cpa)]); }
     if(STRUCT){ S.push(['Campaigns',fmtN.format(STRUCT.campaigns.length)]); if(STRUCT.kwTotal)S.push(['Keywords',fmtN.format(STRUCT.kwTotal)]);
       if(STRUCT.hasMatch&&STRUCT.kwTotal&&!PERF)S.push(['Broad',pct(STRUCT.broadPct)]); }
+    if(CHG){ S.push(['Changes',fmtN.format(CHG.total)]); if(CHG.spanDays)S.push(['Span','~'+Math.max(1,Math.round(CHG.spanDays/7))+' wk']); S.push(['Budget/bid edits',fmtN.format(CHG.highImpact)]); }
     sb.innerHTML=S.length?'<div class="statbar">'+S.map(function(s){return '<div class="stat"><span class="sv">'+s[1]+'</span><span class="sk">'+s[0]+'</span></div>';}).join("")+'</div>':"";
 
-    // findings
-    fd.innerHTML='<p class="h-sec">Findings</p>'+F.map(function(f){
-      return '<div class="finding"><div class="f-head"><span class="sdot '+f.sev+'"></span><span class="slabel '+f.sev+'">'+f.sevl+'</span>'+
-        (f.stitch?'<span class="stitchtag">Stitched</span>':'')+'</div><h3>'+f.t+'</h3><p>'+f.p+'</p>'+
-        '<p class="fix"><span class="tag">Fix</span>'+f.fix+'</p></div>';
-    }).join("");
+    // charts
+    var cH="";
+    if(PERF){
+      var prodSpend=Math.max(0,PERF.totalCost-PERF.wasted);
+      cH+=propHTML("Where your spend went",[{label:"Converting",value:prodSpend,color:"var(--ok)"},{label:"Zero-conversion",value:PERF.wasted,color:"var(--crit)"}]);
+      var campsArr=Object.keys(PERF.campPerf||{}).map(function(c){return {lab:c,val:PERF.campPerf[c].cost};}).sort(function(a,b){return b.val-a.val;}).slice(0,6);
+      if(!campsArr.length){ campsArr=PERF.items.slice().sort(function(a,b){return b.cost-a.cost;}).slice(0,6).map(function(x){return {lab:x.name,val:x.cost};}); }
+      cH+=barsHTML("Top spend","by "+(Object.keys(PERF.campPerf||{}).length?"campaign":PERF.label),campsArr,money);
+      if(PERF.hasMatch){ var mtS={Broad:0,Phrase:0,Exact:0}; PERF.items.forEach(function(x){ if(/broad/i.test(x.match))mtS.Broad+=x.cost; else if(/phrase/i.test(x.match))mtS.Phrase+=x.cost; else if(/exact/i.test(x.match))mtS.Exact+=x.cost; });
+        cH+=barsHTML("Spend by match type","",[{lab:"Broad",val:mtS.Broad,cls:"crit"},{lab:"Phrase",val:mtS.Phrase},{lab:"Exact",val:mtS.Exact}],money); }
+    } else if(STRUCT&&STRUCT.hasMatch&&STRUCT.kwTotal){
+      cH+=barsHTML("Keywords by match type","",[{lab:"Broad",val:STRUCT.broad,cls:"crit"},{lab:"Phrase",val:STRUCT.phrase},{lab:"Exact",val:STRUCT.exact}],function(v){return fmtN.format(v);});
+    }
+    if(CHG){
+      if(CHG.weeks&&CHG.weeks.length>1) cH+=colsHTML("Change velocity","changes per week; frequent edits restart Smart Bidding's learning",CHG.weeks);
+      var tArr=Object.keys(CHG.types).map(function(t){return {lab:t,val:CHG.types[t],cls:(t==="Budget"||t==="Bidding")?"warn":""};}).sort(function(a,b){return b.val-a.val;});
+      cH+=barsHTML("What's being changed","by change type",tArr,function(v){return fmtN.format(v);});
+    }
+    ch.innerHTML=cH;
+
+    // findings — the read + ranked action plan
+    var P=accountProfile();
+    fd.innerHTML='<div class="read"><p class="read-h">The read</p><p class="rd">'+narrative(P)+'</p></div>'+
+      '<p class="h-sec">Your action plan — '+F.length+' '+(F.length===1?"thing":"things")+', highest impact first</p>'+
+      renderPlan(F);
 
     // tables
     var html="";
@@ -544,15 +861,19 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
       html+='<p class="h-sec">Campaigns</p><div class="tblwrap"><table><thead><tr><th>Campaign</th><th>Daily budget</th><th>Spend</th><th>Conv.</th><th style="text-align:left">Bid strategy</th></tr></thead><tbody>'+
         STRUCT.campaigns.slice(0,15).map(function(c){ var cp=PERF&&PERF.campPerf[c];
           return '<tr><td>'+esc(c)+'</td><td>'+(STRUCT.budgets[c]!=null?money(STRUCT.budgets[c])+"/day":"—")+'</td><td>'+(cp?money(cp.cost):"—")+'</td><td>'+(cp?fmtN.format(Math.round(cp.conv)):"—")+'</td><td style="text-align:left">'+esc(STRUCT.strategies[c]||"—")+'</td></tr>'; }).join("")+'</tbody></table></div>'; }
+    if(CHG&&CHG.recent.length){ html+='<p class="h-sec">Most recent changes</p><div class="tblwrap"><table><thead><tr><th>Date</th><th style="text-align:left">Campaign</th><th style="text-align:left">Type</th></tr></thead><tbody>'+
+      CHG.recent.map(function(x){ var dd=x.date?((x.date.getMonth()+1)+"/"+x.date.getDate()):"-"; return '<tr><td>'+dd+'</td><td style="text-align:left">'+esc(x.camp||"-")+'</td><td style="text-align:left">'+esc(x.type)+'</td></tr>'; }).join("")+'</tbody></table></div>'; }
     tb.innerHTML=html;
+    refreshTabs();
   }
 
-  function ingest(text){ var r=analyzeFile(text); if(r.perf)PERF=r.perf; if(r.struct)STRUCT=r.struct;
+  function ingest(text){ var r=analyzeFile(text); if(r.perf)PERF=r.perf; if(r.struct)STRUCT=r.struct; if(r.chg)CHG=r.chg;
     document.getElementById("err").classList.add("hidden"); render(); }
   function run(text){ try{ ingest(text); }catch(e){ var el=document.getElementById("err");
     el.textContent=e.message||"Couldn't read that file."; el.classList.remove("hidden");
     el.scrollIntoView({behavior:"smooth",block:"center"}); } }
 
+  Array.prototype.forEach.call(document.querySelectorAll("#results .tab"),function(b){ b.addEventListener("click",function(){activeTab(b.getAttribute("data-tab"));}); });
   var fileInput=document.getElementById("file");
   document.getElementById("pick").addEventListener("click",function(){fileInput.click();});
   function readFiles(list){ Array.prototype.forEach.call(list,function(f){ var rd=new FileReader(); rd.onload=function(){run(rd.result);}; rd.readAsText(f); }); }
@@ -561,7 +882,7 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
   ["dragenter","dragover"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor="var(--teal)";});});
   ["dragleave","drop"].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.style.borderColor="";});});
   drop.addEventListener("drop",function(e){readFiles(e.dataTransfer.files);});
-  document.getElementById("sreset").addEventListener("click",function(){PERF=null;STRUCT=null;document.getElementById("err").classList.add("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
+  document.getElementById("sreset").addEventListener("click",function(){PERF=null;STRUCT=null;CHG=null;document.getElementById("err").classList.add("hidden");render();window.scrollTo({top:0,behavior:"smooth"});});
 
   var SAMPLE_PERF=[
     "Campaign,Search term,Match type,Clicks,Impr.,Cost,Conversions,Search lost IS (budget)",
@@ -586,9 +907,283 @@ footer{margin-top:38px;padding-top:20px;border-top:1px solid var(--line);color:v
     "Search - Drains,Drains,drain repair,Broad,15,Maximize clicks",
     "Brand,Brand,my plumbing co,Exact,5,Maximize clicks"
   ].join("\n");
-  document.getElementById("sboth").addEventListener("click",function(){PERF=null;STRUCT=null;run(SAMPLE_PERF);run(SAMPLE_STRUCT);window.scrollTo({top:document.getElementById("summary").offsetTop-70,behavior:"smooth"});});
+  var SAMPLE_CHG=[
+    "Date,User,Campaign,Change type,Changes",
+    "2026-09-08,alex@co,Search - Plumbing,Budget,Daily budget 30 to 40",
+    "2026-09-08,alex@co,Search - Plumbing,Bidding,Maximize clicks to Maximize conversions",
+    "2026-09-15,alex@co,Search - Drains,Budget,Daily budget 10 to 15",
+    "2026-09-22,sam@co,Search - Plumbing,Keyword,Added 6 keywords",
+    "2026-09-29,alex@co,Search - Plumbing,Budget,Daily budget 40 to 55",
+    "2026-09-30,alex@co,Search - Plumbing,Bidding,Target CPA set 25",
+    "2026-10-01,alex@co,Search - Drains,Bidding,Target CPA set 30",
+    "2026-10-01,alex@co,Search - Plumbing,Budget,Daily budget 55 to 45",
+    "2026-10-02,alex@co,Search - Plumbing,Status,Paused 3 keywords",
+    "2026-10-06,sam@co,Brand,Ad,Edited RSA headlines",
+    "2026-10-07,alex@co,Search - Plumbing,Budget,Daily budget 45 to 60",
+    "2026-10-08,alex@co,Search - Plumbing,Bidding,Target CPA 25 to 20",
+    "2026-10-09,alex@co,Search - Drains,Budget,Daily budget 15 to 25",
+    "2026-10-13,sam@co,Search - Plumbing,Negative keyword,Added 12 negatives",
+    "2026-10-14,alex@co,Search - Plumbing,Budget,Daily budget 60 to 50",
+    "2026-10-15,alex@co,Search - Plumbing,Bidding,Target CPA 20 to 28",
+    "2026-10-16,alex@co,Search - Drains,Targeting,Location radius changed",
+    "2026-10-20,alex@co,Search - Plumbing,Ad,New RSA added",
+    "2026-10-21,alex@co,Search - Plumbing,Budget,Daily budget 50 to 65",
+    "2026-10-22,alex@co,Search - Plumbing,Bidding,Target CPA 28 to 22",
+    "2026-10-28,alex@co,Search - Drains,Budget,Daily budget 25 to 35"
+  ].join("\n");
+  document.getElementById("sboth").addEventListener("click",function(){PERF=null;STRUCT=null;CHG=null;run(SAMPLE_PERF);run(SAMPLE_STRUCT);run(SAMPLE_CHG);window.scrollTo({top:document.getElementById("summary").offsetTop-70,behavior:"smooth"});});
 
-  run(SAMPLE_PERF); run(SAMPLE_STRUCT);
+  var ccySel=document.getElementById("ccy");
+  if(ccySel){ ccySel.value=CCY; ccySel.addEventListener("change",function(){ CCY=ccySel.value; try{localStorage.setItem("asa_ccy",CCY);}catch(e){} render(); }); }
+
+  run(SAMPLE_PERF); run(SAMPLE_STRUCT); run(SAMPLE_CHG);
+
+  /* ---------- UTM & conversion-tracking validator ---------- */
+  var MEDIUMS=["cpc","paid_social","display","video","email","affiliate","organic_social","referral"];
+  var SOURCES=["google","bing","facebook","instagram","linkedin","youtube","twitter","tiktok","reddit","pinterest","snapchat","newsletter"];
+  var MEDIUM_FIX={ppc:"cpc",paidsearch:"cpc","paid-search":"cpc",paid_search:"cpc",paid:"cpc",search:"cpc",sem:"cpc",adwords:"cpc",
+    social:"paid_social","paid-social":"paid_social",paidsocial:"paid_social","social-paid":"paid_social",
+    banner:"display",banners:"display",displays:"display",cpm:"display",gdn:"display",
+    "e-mail":"email",mail:"email",newsletter:"email",edm:"email",
+    organic:"organic_social","organic-social":"organic_social",
+    partner:"affiliate",partners:"affiliate",affiliates:"affiliate",
+    ref:"referral",referrals:"referral",
+    vid:"video",youtube:"video",yt:"video"};
+  var SOURCE_FIX={fb:"facebook","facebook.com":"facebook",meta:"facebook",ig:"instagram",insta:"instagram",li:"linkedin",
+    yt:"youtube","youtube.com":"youtube",adwords:"google","google.com":"google",goog:"google",tik:"tiktok",tiktok:"tiktok",
+    x:"twitter","twitter.com":"twitter",ln:"linkedin"};
+  var EMAIL_RE=/[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}/i;
+  var PHONE_RE=/(?:\+?\d[\s\-().]?){9,}\d/;
+  function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;
+    for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+  function closest(val,set){var best=null,bd=99;set.forEach(function(s){var d=lev(val,s);if(d<bd){bd=d;best=s;}});return bd<=2?best:null;}
+  function isVT(v){return /\{[^}]+\}/.test(v);} // ValueTrack / dynamic token like {keyword}, {lpurl}
+  function stripDelim(v){return (""+v).toLowerCase().replace(/[-_\s]+/g,"");}
+  function normConv(v,P){ // normalise a value to THEIR convention (dominant delimiter + casing)
+    if(isVT(v))return v;
+    if(MEDIUMS.indexOf((""+v).toLowerCase())>-1)return (""+v).toLowerCase(); // canonical tokens (paid_social, organic_social) keep their underscore
+    var d=(P&&P.domDelim)?P.domDelim:"-";
+    var forceLower=(!P||P.single||P.caseStyle!=="upper"); // only a consistently-uppercase house keeps its casing
+    var s=(""+v).replace(/%20/gi," ").trim();
+    if(forceLower)s=s.toLowerCase();
+    return s.split(/[\s\-_]+/).filter(Boolean).join(d);
+  }
+  function paramsOf(u){ var out={}; if(!u)return out;
+    var hi=u.indexOf("#"), noHash=hi>=0?u.slice(0,hi):u, hash=hi>=0?u.slice(hi+1):"";
+    var qi=noHash.indexOf("?"), qs=qi>=0?noHash.slice(qi+1):"";
+    if(hash&&/utm_/i.test(hash))qs=qs?(qs+"&"+hash):hash;
+    qs.split("&").forEach(function(p){ if(!p)return; var eq=p.indexOf("="),k=(eq>=0?p.slice(0,eq):p).toLowerCase(),vv=eq>=0?p.slice(eq+1):""; if(!(k in out))out[k]=vv; });
+    return out; }
+  function buildProfile(rows){ var src={},med={},hy=0,us=0,lc=0,uc=0,tot=0;
+    rows.forEach(function(row){ var ps=paramsOf(row.url);
+      Object.keys(ps).forEach(function(k){ if(k.indexOf("utm_")!==0)return; var v=ps[k]; if(!v||isVT(v))return;
+        if(k==="utm_source")src[v]=(src[v]||0)+1; if(k==="utm_medium")med[v]=(med[v]||0)+1;
+        tot++; var std=(k==="utm_medium"&&MEDIUMS.indexOf(v.toLowerCase())>-1);
+        if(!std){ if(/-/.test(v))hy++; if(/_/.test(v))us++; } if(v===v.toLowerCase())lc++; else uc++; }); });
+    var dt=hy+us, dom=dt>=2&&hy!==us?(hy>us?"-":"_"):null, conf=dom&&Math.max(hy,us)/dt>=0.6;
+    var cs=tot<2?"unknown":(lc/tot>=0.8?"lower":(uc/tot>=0.8?"upper":"mixed"));
+    return {src:src,med:med,domDelim:conf?dom:null,caseStyle:cs,tot:tot,single:(rows.length<2||tot<2)}; }
+  function caseTwin(map,v){ var best=null,bf=-1; Object.keys(map).forEach(function(e){ if(e!==v&&e.toLowerCase()===v.toLowerCase()&&map[e]>bf){bf=map[e];best=e;} }); return best; }
+  function variantOf(map,v){ var best=null,bf=0,vc=map[v]||0; Object.keys(map).forEach(function(e){ if(e===v)return;
+    if(e.toLowerCase()===v.toLowerCase())return; // pure case diff is a twin, handled separately
+    var near=(lev(v.toLowerCase(),e.toLowerCase())<=2)||(stripDelim(v)===stripDelim(e));
+    if(near&&map[e]>bf&&map[e]>vc){bf=map[e];best=e;} }); return best; }
+  function inferMedium(src){ if(!src)return null; if(["facebook","instagram","linkedin","tiktok","snapchat","pinterest","reddit"].indexOf(src)>-1)return "paid_social"; if(src==="google"||src==="bing")return "cpc"; return null; }
+  function convLabel(P){ if(P.single)return "only one URL with tracking — no pattern to learn from yet, so checked against general best practice";
+    var d=P.domDelim==="_"?"underscore (_)":(P.domDelim==="-"?"hyphen (-)":"no single delimiter");
+    var c=P.caseStyle==="lower"?"lowercase":(P.caseStyle==="upper"?"uppercase/Title case":(P.caseStyle==="mixed"?"mixed case":"unknown case"));
+    return "learned from your URLs — "+c+", "+d; }
+  function splitInput(raw){
+    var lines=raw.replace(/\r/g,"").split("\n").map(function(s){return s.trim();}).filter(function(s){return s!=="";});
+    if(!lines.length)return null;
+    // CSV mode: a header row naming a URL column, with commas
+    var urlNames=["final url","final url (mobile)","url","landing page","landing page url","tracking template","final-url"];
+    var header=null,urlCol=-1,csv=false;
+    if(lines[0].indexOf(",")>-1){
+      var h=parseCSV(lines[0])[0]||[];
+      for(var i=0;i<h.length;i++){ var hn=(""+h[i]).toLowerCase().trim(); if(urlNames.indexOf(hn)>-1||/url|tracking template|landing/.test(hn)){urlCol=i;break;} }
+      if(urlCol>-1){ csv=true; header=h; }
+    }
+    if(csv){
+      var rows=[]; for(var r=1;r<lines.length;r++){ var cells=parseCSV(lines[r])[0]||[]; if(!cells.length)continue;
+        rows.push({cells:cells,url:(""+(cells[urlCol]||"")).trim()}); }
+      return {mode:"csv",header:header,urlCol:urlCol,rows:rows};
+    }
+    // list mode: one URL per line (strip wrapping quotes)
+    return {mode:"list",rows:lines.map(function(l){return {url:l.replace(/^["']|["']$/g,"").trim()};})};
+  }
+  function setParam(out,k,v){ for(var i=0;i<out.length;i++){ if(out[i].k.toLowerCase()===k){out[i].v=v;return;} } }
+  function getParam(out,k){ for(var i=0;i<out.length;i++){ if(out[i].k.toLowerCase()===k)return out[i].v; } return undefined; }
+  function hasParam(out,k){ return getParam(out,k)!==undefined; }
+  function validateURL(u,P){
+    P=P||{src:{},med:{},domDelim:null,caseStyle:"unknown",single:true};
+    var issues=[],maxsev=null,guesses=[];
+    function add(sev,msg){ issues.push({sev:sev,msg:msg}); if(sev==="crit")maxsev="crit"; else if(sev==="warn"&&maxsev!=="crit")maxsev="warn"; else if(!maxsev)maxsev="info"; }
+    if(!u){ return {corrected:u,issues:[{sev:"warn",msg:"Empty row — no URL found"}],sev:"warn",guesses:guesses}; }
+    var isTemplate=/\{lpurl\}/i.test(u);
+    var hashIdx=u.indexOf("#"), hash=hashIdx>=0?u.slice(hashIdx+1):"", noHash=hashIdx>=0?u.slice(0,hashIdx):u, hashParams="";
+    if(hashIdx>=0&&/utm_|gclid/i.test(hash)){ add("crit","Tracking parameters after # are dropped — analytics never sees them"); hashParams=hash; }
+    if(/^http:\/\//i.test(u)){ add("warn","Uses http:// not https — gclid and secure cookies can be stripped"); }
+    if((noHash.match(/\?/g)||[]).length>1||noHash.indexOf("??")>-1){ add("crit","Malformed URL — more than one \"?\""); }
+    var qIdx=noHash.indexOf("?"), base=qIdx>=0?noHash.slice(0,qIdx):noHash, qs=qIdx>=0?noHash.slice(qIdx+1):"";
+    if(hashParams){ qs=qs?(qs+"&"+hashParams):hashParams; }
+    if(/&\s*$/.test(qs)){ add("crit","Trailing \"&\" at the end of the URL"); }
+    qs=qs.replace(/^&+|&+$/g,"").replace(/&&+/g,"&");
+    // -- ABSOLUTE checks (convention-independent) + per-value fixes toward their convention --
+    var out=[],seen={},raw={};
+    (qs?qs.split("&"):[]).forEach(function(p){ if(!p)return; var eq=p.indexOf("="), k=eq>=0?p.slice(0,eq):p, v=eq>=0?p.slice(eq+1):"", kl=k.toLowerCase();
+      if(seen[kl]){ add("crit","Duplicate parameter \""+k+"\" — second value overwrites the first"); return; }
+      seen[kl]=true;
+      if(v&&!isVT(v)&&(EMAIL_RE.test(decodeURI(v))||PHONE_RE.test(v.replace(/%20/g," ")))){ add("crit","Looks like personal data (email/phone) in \""+k+"\" — strip it"); }
+      var nv=v;
+      if(/^utm_/.test(kl)){
+        raw[kl]=v;
+        if(v===""){ add("warn","\""+k+"\" is empty"); }
+        else if(!isVT(v)){
+          var std=(kl==="utm_medium"&&MEDIUMS.indexOf(v.toLowerCase())>-1); // canonical tokens keep their underscore
+          if(/%20/i.test(v)){ add("warn","\""+k+"\" contains %20 (encoded space)"); nv=normConv(v,P); }
+          else if(/\s/.test(v)){ add("crit","\""+k+"\" contains a space"); nv=normConv(v,P); }
+          // delimiter vs THEIR convention
+          if(nv===v&&!std&&P.domDelim){ var other=(P.domDelim==="-"&&/_/.test(v))||(P.domDelim==="_"&&/-/.test(v)), mix=/-/.test(v)&&/_/.test(v);
+            if(mix||other){ add("warn","\""+k+"\" uses "+(mix?"mixed delimiters":"\""+(P.domDelim==="-"?"_":"-")+"\"")+" — your convention is \""+P.domDelim+"\""); nv=normConv(v,P); } }
+          else if(nv===v&&!std&&!P.domDelim&&P.single){ if(/_/.test(v)&&/-/.test(v)){ add("warn","\""+k+"\" mixes underscores and hyphens"); nv=normConv(v,P); } else if(/_/.test(v)){ add("info","\""+k+"\" uses \"_\" — hyphens are the common standard, but keep whichever you use consistently"); } }
+          // casing vs THEIR convention (a consistently-uppercase house is left alone)
+          if(nv===v&&v!==v.toLowerCase()){
+            if(P.caseStyle==="lower"){ add("warn","\""+k+"\" has uppercase — your other values are lowercase"); nv=normConv(v,P); }
+            else if(P.caseStyle==="mixed"){ add("warn","\""+k+"\" casing is inconsistent across your URLs — standardise to lowercase"); nv=normConv(v,P); }
+            else if(P.single){ add("warn","\""+k+"\" has uppercase — analytics is case-sensitive; use lowercase"); nv=v.toLowerCase(); }
+          }
+        }
+      }
+      out.push({k:k,v:nv});
+    });
+    // -- source value vs THEIR vocabulary --
+    var rsrc=raw["utm_source"];
+    if(rsrc&&!isVT(rsrc)){ var tw=caseTwin(P.src,rsrc);
+      if(tw){ var keepS=(P.src[tw]||0)>=(P.src[rsrc]||0)?tw:rsrc, sS=normConv(keepS,P);
+        add("crit","utm_source appears as both \""+rsrc+"\" and \""+tw+"\" across your URLs — analytics counts them separately"); setParam(out,"utm_source",sS); if(sS!==rsrc)guesses.push({p:"utm_source",was:rsrc,sug:sS});
+      } else { var vS=variantOf(P.src,rsrc);
+        if(vS){ add("warn","utm_source \""+rsrc+"\" looks like a variant of \""+vS+"\" you use more often — standardise"); setParam(out,"utm_source",normConv(vS,P)); guesses.push({p:"utm_source",was:rsrc,sug:vS}); }
+        else if((P.src[rsrc]||0)<=1&&SOURCES.indexOf(rsrc)<0){ var fS=SOURCE_FIX[rsrc];
+          if(fS){ add("warn","utm_source \""+rsrc+"\" isn't standard — did you mean \""+fS+"\"?"); setParam(out,"utm_source",normConv(fS,P)); guesses.push({p:"utm_source",was:rsrc,sug:fS}); }
+          else { add("info","utm_source \""+rsrc+"\" is new (appears once) — confirm it's intentional"); guesses.push({p:"utm_source",was:rsrc,sug:"(new — confirm)"}); } }
+      } }
+    // -- medium value vs THEIR vocabulary --
+    var rmed=raw["utm_medium"];
+    if(rmed&&!isVT(rmed)){ var tm=caseTwin(P.med,rmed);
+      if(tm){ var keepM=(P.med[tm]||0)>=(P.med[rmed]||0)?tm:rmed, sM=normConv(keepM,P);
+        add("crit","utm_medium appears as both \""+rmed+"\" and \""+tm+"\" across your URLs — analytics counts them separately"); setParam(out,"utm_medium",sM); if(sM!==rmed)guesses.push({p:"utm_medium",was:rmed,sug:sM});
+      } else { var vM=variantOf(P.med,rmed);
+        if(vM){ add("warn","utm_medium \""+rmed+"\" looks like a variant of \""+vM+"\" you use more often — standardise"); setParam(out,"utm_medium",normConv(vM,P)); guesses.push({p:"utm_medium",was:rmed,sug:vM}); }
+        else if((P.med[rmed]||0)<=1&&MEDIUMS.indexOf(rmed)<0){ var fM=MEDIUM_FIX[rmed];
+          if(fM){ add("warn","utm_medium \""+rmed+"\" isn't standard — did you mean \""+fM+"\"?"); setParam(out,"utm_medium",fM); guesses.push({p:"utm_medium",was:rmed,sug:fM}); }
+          else { add("info","utm_medium \""+rmed+"\" is new (appears once) — confirm it's intentional"); guesses.push({p:"utm_medium",was:rmed,sug:"(new — confirm)"}); } }
+      } }
+    // -- source/medium logic (semantic, convention-independent) --
+    var fsrc=getParam(out,"utm_source"), fmed=getParam(out,"utm_medium"), social=["facebook","instagram","linkedin","tiktok","snapchat","pinterest","reddit"];
+    if(fsrc&&fmed&&!isVT(fmed)){ var fl=(""+fsrc).toLowerCase(), ml=(""+fmed).toLowerCase();
+      if(social.indexOf(fl)>-1&&ml==="cpc"){ add("warn","Source/medium mismatch — "+fsrc+" paid traffic reports as paid_social, not cpc"); setParam(out,"utm_medium",normConv("paid_social",P)); }
+      else if((fl==="google"||fl==="bing")&&ml==="paid_social"){ add("warn","Source/medium mismatch — "+fsrc+" Search reports as cpc, not paid_social"); setParam(out,"utm_medium",normConv("cpc",P)); } }
+    // -- required params: PRESCRIPTIVE only when missing --
+    if(!hasParam(out,"utm_source")){ add("crit","Missing utm_source"); out.push({k:"utm_source",v:"[MISSING_SOURCE]"}); }
+    if(!hasParam(out,"utm_medium")){ var im=inferMedium((""+(getParam(out,"utm_source")||"")).toLowerCase());
+      add("crit","Missing utm_medium"+(im?" — suggest "+im+" for this source":"")); out.push({k:"utm_medium",v:im||"[MISSING_MEDIUM]"}); }
+    if(!hasParam(out,"utm_campaign")){ add("crit","Missing utm_campaign"); out.push({k:"utm_campaign",v:"[MISSING_CAMPAIGN]"}); }
+    var fmed2=(""+(getParam(out,"utm_medium")||"")).toLowerCase();
+    if(fmed2==="cpc"&&!hasParam(out,"utm_term")){ add("warn","Paid search (cpc) usually needs utm_term for keyword reporting"); }
+    if(!isTemplate){ out.forEach(function(p){ if(/^utm_/.test(p.k.toLowerCase())&&isVT(p.v)&&!/\{lpurl\}/i.test(p.v)){ add("info","\""+p.k+"\" still has a ValueTrack token ("+p.v+") in a final URL — fine in a tracking template, not a static URL"); } }); }
+    var corrected=out.length?(base+"?"+out.map(function(p){return p.k+"="+p.v;}).join("&")):base;
+    if(hash&&!hashParams)corrected+="#"+hash;
+    return {corrected:corrected,issues:issues,sev:issues.length?maxsev:null,guesses:guesses};
+  }
+
+  function runTracking(){
+    var raw=document.getElementById("trk-in").value;
+    var parsed=splitInput(raw), out=document.getElementById("trk-out");
+    if(!parsed||!parsed.rows.length){ out.innerHTML='<p class="trk-hint">Nothing to check yet — paste some URLs above.</p>'; return; }
+    var rows=parsed.rows, P=buildProfile(rows), results=[], nIssue=0,nc=0,nw=0,ni=0, canon={}, seenURL={}, taxo=[];
+    rows.forEach(function(row,i){ var res=validateURL(row.url,P);
+      // duplicate full-URL collision
+      if(row.url){ if(seenURL[row.url]!=null){ res.issues.push({sev:"crit",msg:"Duplicate of row "+(seenURL[row.url]+1)+" — identical tracking URL"}); if(res.sev!=="crit")res.sev="crit"; } else seenURL[row.url]=i; }
+      results.push(res);
+    });
+    // cross-row campaign drift (group on delimiter-stripped, case-insensitive form)
+    results.forEach(function(res,i){ var m=(rows[i].url||"").match(/utm_campaign=([^&#]*)/i); if(m){ var rawC=m[1]; try{rawC=decodeURIComponent(rawC);}catch(e){} var norm=stripDelim(rawC); if(!norm)return; canon[norm]=canon[norm]||{}; canon[norm][rawC]=(canon[norm][rawC]||0)+1; } });
+    Object.keys(canon).forEach(function(norm){ var vmap=canon[norm], variants=Object.keys(vmap); if(variants.length>1){
+      var dom=variants[0]; variants.forEach(function(v){ if(vmap[v]>vmap[dom])dom=v; }); // dominant = their house spelling
+      results.forEach(function(res,i){ var m=(rows[i].url||"").match(/utm_campaign=([^&#]*)/i); if(!m)return; var rc=m[1]; try{rc=decodeURIComponent(rc);}catch(e){} if(stripDelim(rc)===norm&&rc!==dom){ res.issues.push({sev:"warn",msg:"Campaign spelled \""+rc+"\" here but \""+dom+"\" elsewhere — standardise to the common spelling"}); if(!res.sev||res.sev==="info")res.sev="warn"; } });
+      taxo.push({kind:"drift",variants:variants,norm:norm,dom:dom}); } });
+    results.forEach(function(res){ if(res.issues.length){ nIssue++; if(res.sev==="crit")nc++; else if(res.sev==="warn")nw++; else ni++; }
+      res.guesses.forEach(function(g){ taxo.push(g); }); });
+    // house-style note when consistent but non-standard
+    if(!P.single&&P.domDelim==="_") taxo.push({kind:"profile",text:"Your house style uses underscores (_) — non-standard, but applied consistently, so it's kept as-is rather than flagged."});
+    if(!P.single&&P.caseStyle==="upper") taxo.push({kind:"profile",text:"Your values use uppercase/Title case consistently — kept as-is. Lowercase is the safer convention since analytics is case-sensitive."});
+
+    // SUMMARY
+    var html='<div class="statbar trk-sum"><div class="stat"><span class="sv">'+rows.length+'</span><span class="sk">URLs checked</span></div>'+
+      '<div class="stat"><span class="sv'+(nIssue?" bad":"")+'">'+nIssue+'</span><span class="sk">with issues</span></div>'+
+      '<div class="stat"><span class="sv'+(nc?" bad":"")+'">'+nc+'</span><span class="sk">critical</span></div>'+
+      '<div class="stat"><span class="sv">'+nw+'</span><span class="sk">warning</span></div>'+
+      '<div class="stat"><span class="sv">'+ni+'</span><span class="sk">info</span></div></div>';
+    html+='<p class="trk-conv"><b>Convention:</b> '+esc(convLabel(P))+'. Present UTMs are judged against this; missing ones are suggested.</p>';
+    if(!nIssue){ html+='<div class="trk-note"><b>All clean.</b> Every URL is consistent with your own convention — casing, delimiters, vocabulary, required parameters and conversion-tracking structure all hold together.</div>'; }
+
+    // ISSUES TABLE
+    var sevName={crit:"Critical",warn:"Warning",info:"Info"};
+    var bad=results.map(function(r,i){return {r:r,i:i};}).filter(function(o){return o.r.issues.length;});
+    if(bad.length){
+      html+='<div class="trk-block"><p class="h-sec">Issues found</p><div class="tblwrap trk-tbl"><table><thead><tr><th>#</th><th>Original</th><th>Issue(s)</th><th>Severity</th><th>Corrected</th></tr></thead><tbody>'+
+        bad.map(function(o){ var r=o.r;
+          return '<tr><td>'+(o.i+1)+'</td><td class="u">'+esc(rows[o.i].url||"(empty)")+'</td>'+
+            '<td><ul class="iss" style="margin:0;padding-left:16px">'+r.issues.map(function(it){return '<li><span class="sev-'+it.sev+'">'+sevName[it.sev]+':</span> '+esc(it.msg)+'</li>';}).join("")+'</ul></td>'+
+            '<td class="sev-'+r.sev+'">'+sevName[r.sev]+'</td><td class="u">'+esc(r.corrected)+'</td></tr>';
+        }).join("")+'</tbody></table></div></div>';
+    }
+
+    // CORRECTED BULKSHEET
+    var correctedText;
+    if(parsed.mode==="csv"){
+      var lines=[parsed.header.join(",")];
+      results.forEach(function(res,i){ var cells=rows[i].cells.slice(); cells[parsed.urlCol]=res.corrected;
+        lines.push(cells.map(function(c){ c=""+c; return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c; }).join(",")); });
+      correctedText=lines.join("\n");
+    } else { correctedText=results.map(function(res){return res.corrected;}).join("\n"); }
+    html+='<div class="trk-block"><p class="h-sec">Corrected bulksheet <span style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)">— paste back into Google Ads</span></p>'+
+      '<textarea id="trk-corrected" spellcheck="false" readonly>'+esc(correctedText)+'</textarea>'+
+      '<div class="subtle-actions" style="margin-top:12px"><button class="link" id="trk-copy" type="button">Copy corrected</button></div></div>';
+
+    // TAXONOMY NOTES
+    var guessNotes=taxo.filter(function(t){return t.kind!=="drift"&&t.kind!=="profile";}), driftNotes=taxo.filter(function(t){return t.kind==="drift";}), profNotes=taxo.filter(function(t){return t.kind==="profile";});
+    var seenG={},gList=[]; guessNotes.forEach(function(g){ var k=g.p+g.was; if(!seenG[k]){seenG[k]=1;gList.push(g);} });
+    var seenD={},dList=[]; driftNotes.forEach(function(d){ var k=d.norm; if(!seenD[k]){seenD[k]=1;dList.push(d);} });
+    if(gList.length||dList.length||profNotes.length){
+      html+='<div class="trk-block"><p class="h-sec">Taxonomy notes — confirm these</p><ul class="taxo">'+
+        gList.map(function(g){return '<li><code>'+esc(g.was)+'</code> → <code>'+esc(g.sug)+'</code> <span style="color:var(--muted)">('+esc(g.p)+')</span></li>';}).join("")+
+        dList.map(function(d){return '<li>Campaign spelled <code>'+d.variants.map(esc).join('</code>, <code>')+'</code> — pick one and use it everywhere</li>';}).join("")+
+        profNotes.map(function(p){return '<li>'+esc(p.text)+'</li>';}).join("")+
+        '</ul></div>';
+    }
+    html+='<div class="trk-note">Correct tracking is upstream of every conversion number you\'ll ever trust. If your reports show clicks but no leads, broken UTMs and conversion tags are the usual culprit — see <a href="/google-ads-conversions-but-no-leads">conversions but no leads</a>.</div>';
+    out.innerHTML=html;
+    var cp=document.getElementById("trk-copy");
+    if(cp)cp.addEventListener("click",function(){ var ta=document.getElementById("trk-corrected"); ta.select();
+      try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value);} else {document.execCommand("copy");} cp.textContent="Copied ✓"; setTimeout(function(){cp.textContent="Copy corrected";},1600); }catch(e){} });
+  }
+  var SAMPLE_TRK=[
+    "Final URL,Campaign,Ad group",
+    "https://acme.com/quote?utm_source=google&utm_medium=cpc&utm_campaign=spring-sale&utm_term=plumber-near-me,Spring Sale,Search",
+    "https://acme.com/quote?utm_source=google&utm_medium=cpc&utm_campaign=spring-sale&utm_term=drain-repair,Spring Sale,Search",
+    "https://acme.com/lp?utm_source=facebook&utm_medium=paid_social&utm_campaign=spring-sale,Spring Sale,Social",
+    "https://acme.com/lp?utm_source=Facebook&utm_medium=paid_social&utm_campaign=spring_sale,Spring Sale,Social",
+    "https://acme.com/quote?utm_source=google&utm_medium=paidsearch&utm_campaign=spring-sale&utm_term=emergency plumber,Spring Sale,Search",
+    "https://acme.com/quote?utm_source=newsletter&utm_campaign=spring-sale&contact=jane@acme.com,Newsletter,Email",
+    "https://acme.com/quote#utm_source=instagram&utm_medium=paid_social&utm_campaign=spring-sale,Spring Sale,Stories",
+    "https://acme.com/quote?utm_source=google&utm_medium=cpc&utm_campaign=spring-sale&utm_term=plumber-near-me,Spring Sale,Search",
+    "{lpurl}?utm_source=google&utm_medium=cpc&utm_campaign={campaignid}&utm_term={keyword},Templates,All"
+  ].join("\n");
+  document.getElementById("trk-run").addEventListener("click",runTracking);
+  document.getElementById("trk-sample").addEventListener("click",function(){ document.getElementById("trk-in").value=SAMPLE_TRK; runTracking(); });
+  document.getElementById("trk-clear").addEventListener("click",function(){ document.getElementById("trk-in").value=""; document.getElementById("trk-out").innerHTML='<p class="trk-hint">Paste your links above and hit <b>Validate tracking</b> — or load an example to see how it reads a messy bulksheet.</p>'; });
 })();
 </script>
 </body>
