@@ -174,8 +174,8 @@ def teardown(client, args):
     return run(
         client, "teardown", "teardown", "Client teardown",
         "Analyse the client's Google Ads exports and write /mnt/session/outputs/report.md for the "
-        "client and /mnt/session/outputs/call-notes.md for the owner.",
-        "teardown.md", files, ["report.md", "call-notes.md"], args.budget)
+        "client and /mnt/session/outputs/video-script.md for the owner.",
+        "teardown.md", files, ["report.md", "video-script.md"], args.budget)
 
 
 def main():

@@ -73,7 +73,7 @@ class SwarmTest(unittest.TestCase):
             self.events.list.return_value = []
             self.events.stream.return_value = Stream([idle("i", "end_turn")])
             self.client.beta.files.list.return_value = [
-                NS(id=n, filename=n, downloadable=True) for n in ("report.md", "call-notes.md")]
+                NS(id=n, filename=n, downloadable=True) for n in ("report.md", "video-script.md")]
             self.client.beta.sessions.retrieve.return_value = NS(outcome_evaluations=[NS(result="satisfied")])
             args = NS(client_agreed=True, exports=[root / "my terms.csv"], context=None, budget="500")
             self.assertEqual(swarm.teardown(self.client, args), 0)

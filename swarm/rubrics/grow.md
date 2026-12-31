@@ -3,10 +3,10 @@
 - `kit.md` lists up to 10 prospects, each with a thread URL, thread date, the problem quoted from the thread, and a reply ready to paste
 - Fewer than 10 prospects is acceptable when `kit.md` says why; no prospect lacks a URL
 - Every reply answers the person's question before mentioning the site, and discloses that the owner runs the site whenever it is mentioned
-- `kit.md` has two email replies: one to a first enquiry, asking only for what is needed to quote, and one to follow up when a quote gets no answer. Both leave a clear blank where the owner fills in the price
-- Every call to action asks people to email the address in business.md; none mentions a checkout or states a price
+- `kit.md` has two email replies: one to someone who wants the $49 review, saying what to send, and one to follow up when they go quiet
+- The paid offer always links to https://www.adspendautopsy.com/review and matches business.md; nothing mentions an online checkout
 - `kit.md` has 3 short social posts
-- `/mnt/session/outputs/article.md` is one complete article with a title, a meta description under 160 characters, and a link to /audit or /calculator
+- `/mnt/session/outputs/article.md` is one complete article with a title, a meta description under 160 characters, and a link to /audit or /calculator, and it does not repeat a topic the site already covers
 - Statements about how Google Ads works in the article cite a support.google.com URL
 - No testimonial, client result, statistic or business fact appears without a source or a line in business.md
 - `kit.md` says what pipeline.csv shows, or that it holds too little data to conclude anything

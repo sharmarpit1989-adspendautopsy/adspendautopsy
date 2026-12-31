@@ -5,9 +5,13 @@ Two jobs, run on Claude Managed Agents:
 | Command | Who does it | What you get in `out/` |
 |---|---|---|
 | `grow` | Growth lead, with Demand scouts and a Content writer | `kit.md` (prospects with replies to paste, posts, email replies for enquiries) and `article.md` |
-| `teardown` | Teardown analyst, with no internet access | `report.md` for the client and `call-notes.md` for you |
+| `teardown` | Teardown analyst, with no internet access | `report.md` for the client and `video-script.md` for your 10-minute video |
 
 A separate reviewer checks each result against `rubrics/` and sends it back up to three times. The agents cannot post, message or charge anyone: you review and send. They do not guarantee income.
+
+## The website
+
+The live site is on Cloudflare Pages and is newer than `adspendautopsy-github/` in this repository. Do not deploy that folder: it would remove `/review` and other live pages.
 
 ## Setup
 
@@ -22,7 +26,7 @@ A separate reviewer checks each result against `rubrics/` and sends it back up t
 .venv/bin/python swarm.py grow --focus "Shopify stores"
 ```
 
-Post what you like, then add a row to `private/pipeline.csv` for each source. The next run reads it and favours what led to paid teardowns.
+Post what you like, then add a row to `private/pipeline.csv` for each source. The next run reads it and favours what led to paid reviews.
 
 ## When a client says yes by email
 
@@ -30,7 +34,7 @@ Post what you like, then add a row to `private/pipeline.csv` for each source. Th
 .venv/bin/python swarm.py teardown search-terms.csv campaigns.csv --context notes.md --client-agreed
 ```
 
-The site promises that the free tools upload nothing. This does upload, so tell the client first. Check the figures listed in `call-notes.md` before you send the report.
+The site says the free tools upload nothing, and /review says a client's data is not shared with anyone else. This command uploads the exports to Anthropic, so get the client's agreement first. Check the figures listed in `video-script.md` before you send the report.
 
 ## Cost and data
 
