@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import shutil
 import sys
 import time
 from datetime import datetime
@@ -12,7 +13,6 @@ from pathlib import Path
 import anthropic
 
 ROOT = Path(__file__).resolve().parent
-PRIVATE = ROOT / "private"
 FATAL = (400, 401, 403, 404)
 
 
@@ -144,12 +144,10 @@ def run(client, agent, environment, title, task, rubric, files, expected, budget
 
 
 def grow(client, args):
-    business, pipeline = PRIVATE / "business.md", PRIVATE / "pipeline.csv"
-    for path in (business, pipeline):
-        if not path.exists():
-            sys.exit(f"Missing {path}. See swarm/README.md, Setup.")
-    if "TODO" in business.read_text():
-        sys.exit(f"Fill in every TODO in {business} first: without a price and a link nobody can pay you.")
+    business, pipeline = ROOT / "business.md", ROOT / "private" / "pipeline.csv"
+    if not pipeline.exists():
+        pipeline.parent.mkdir(exist_ok=True)
+        shutil.copy(ROOT / "pipeline.example.csv", pipeline)
     focus = f" The owner asked for this focus: {args.focus}" if args.focus else ""
     return run(
         client, "lead", "growth", "Weekly sales kit",

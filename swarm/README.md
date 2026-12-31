@@ -4,7 +4,7 @@ Two jobs, run on Claude Managed Agents:
 
 | Command | Who does it | What you get in `out/` |
 |---|---|---|
-| `grow` | Growth lead, with Demand scouts and a Content writer | `kit.md` (prospects with replies to paste, posts, DM message) and `article.md` |
+| `grow` | Growth lead, with Demand scouts and a Content writer | `kit.md` (prospects with replies to paste, posts, email replies for enquiries) and `article.md` |
 | `teardown` | Teardown analyst, with no internet access | `report.md` for the client and `call-notes.md` for you |
 
 A separate reviewer checks each result against `rubrics/` and sends it back up to three times. The agents cannot post, message or charge anyone: you review and send. They do not guarantee income.
@@ -14,7 +14,7 @@ A separate reviewer checks each result against `rubrics/` and sends it back up t
 1. Install: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` (in `swarm/`), and the [`ant` CLI](https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart), 2.18.0 or later.
 2. Sign in: `ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart`
 3. Create the agents, from `swarm/`: `ant apply agents environments`. Commit the `claude-lock.json` it writes. Run it again after editing an agent.
-4. `mkdir -p private && cp business.example.md private/business.md && cp pipeline.example.csv private/pipeline.csv`, then fill in every `TODO`. You need a payment link, for example a Stripe Payment Link.
+4. Check `business.md`. It holds the only facts the agents may state about you. It is public, so keep anything private out of it.
 
 ## Every week
 
@@ -24,7 +24,7 @@ A separate reviewer checks each result against `rubrics/` and sends it back up t
 
 Post what you like, then add a row to `private/pipeline.csv` for each source. The next run reads it and favours what led to paid teardowns.
 
-## When someone pays
+## When a client says yes by email
 
 ```sh
 .venv/bin/python swarm.py teardown search-terms.csv campaigns.csv --context notes.md --client-agreed

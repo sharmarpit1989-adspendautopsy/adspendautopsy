@@ -47,12 +47,13 @@ class SwarmTest(unittest.TestCase):
             self.assertEqual(swarm.download(self.client, "s", Path(tmp), ["kit.md"]), {"kit.md"})
         self.client.beta.files.download.assert_called_once_with("b")
 
-    def test_grow_refuses_without_a_price(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(swarm, "PRIVATE", Path(tmp)):
-            (Path(tmp) / "business.md").write_text("Price: TODO")
-            (Path(tmp) / "pipeline.csv").write_text("")
-            with self.assertRaisesRegex(SystemExit, "TODO"):
-                swarm.grow(self.client, NS(focus=None, budget="1"))
+    def test_grow_starts_an_empty_sales_log(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(swarm, "ROOT", Path(tmp)), \
+                mock.patch.object(swarm, "run") as run:
+            (Path(tmp) / "pipeline.example.csv").write_text("date,source\n")
+            swarm.grow(self.client, NS(focus=None, budget="1"))
+            self.assertEqual((Path(tmp) / "private/pipeline.csv").read_text(), "date,source\n")
+            run.assert_called_once()
 
     def test_teardown_needs_client_agreement(self):
         with self.assertRaisesRegex(SystemExit, "agreement"):
