@@ -1,0 +1,16 @@
+name: adspendautopsy-growth
+# Only these sites are reachable, by the web tools and by the sandbox.
+config:
+  type: cloud
+  networking:
+    type: limited
+    allowed_hosts:
+      - www.adspendautopsy.com
+      - support.google.com
+      - reddit.com
+      - "*.reddit.com"
+      - community.shopify.com
+      - www.indiehackers.com
+      - news.ycombinator.com
+      - searchengineland.com
+      - ppc.land

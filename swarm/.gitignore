@@ -1,0 +1,5 @@
+# This repository is public: client data, prospects and revenue stay local.
+/private/
+/out/
+__pycache__/
+.venv/

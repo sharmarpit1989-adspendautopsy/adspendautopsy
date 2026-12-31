@@ -1,0 +1,5 @@
+name: adspendautopsy-teardown
+# Client account data is processed here, so there is no internet access.
+config:
+  type: cloud
+  networking: {type: limited}
